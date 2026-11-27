@@ -42,28 +42,28 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
           <p class="nexus-desc">{nexus.description}</p>
 
           <!-- Pipeline diagram -->
-          <div class="pipeline" aria-label="Evaluation pipeline: test cases to report">
+          <div class="pipeline" aria-label="Evaluation pipeline: test cases to validation report">
             <div class="pipeline-step">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
                 <rect x="9" y="3" width="6" height="4" rx="1"/>
                 <line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
               </svg>
-              Test Cases
+              Test cases
             </div>
             <div class="pipeline-arrow" aria-hidden="true">→</div>
             <div class="pipeline-step">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
               </svg>
-              Agent Declarations
+              Agent declarations
             </div>
             <div class="pipeline-arrow" aria-hidden="true">→</div>
             <div class="pipeline-step pipeline-step-accent">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
               </svg>
-              Deterministic Evaluator
+              Deterministic evaluator
             </div>
             <div class="pipeline-arrow" aria-hidden="true">→</div>
             <div class="pipeline-step pipeline-step-teal">
@@ -72,7 +72,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
                 <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
                 <polyline points="10 17 8 17 8 15"/>
               </svg>
-              Validation Report
+              Validation report
             </div>
           </div>
 
@@ -111,9 +111,9 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
         </div>
 
         <!-- Stats sidebar -->
-        <div class="nexus-stats" aria-label="Project statistics">
+        <aside class="nexus-stats" aria-label="Project statistics">
           <h4 class="stats-title">Verified results</h4>
-          <p class="stats-date">as of {nexus.stats.date}</p>
+          <p class="stats-date">Collaboration data as of {nexus.stats.date}</p>
 
           <div class="stat-item">
             <span class="stat-number">{nexus.stats.contributors}</span>
@@ -125,11 +125,11 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
           </div>
           <div class="stat-item">
             <span class="stat-number stat-green">{nexus.stats.passedWorkflows} ✓</span>
-            <span class="stat-label">CI workflows passing</span>
+            <span class="stat-label">workflows passing on main</span>
           </div>
 
           <div class="stat-commit">
-            <span class="stat-commit-label">Reviewed commit</span>
+            <span class="stat-commit-label">Reviewed main commit</span>
             <a href={nexus.stats.reviewCommitUrl} target="_blank" rel="noopener noreferrer" class="stat-commit-hash">
               <code>{nexus.stats.reviewCommit.slice(0, 10)}…</code>
             </a>
@@ -137,16 +137,16 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
 
           <div class="stat-commit" style="margin-top: var(--space-4);">
             <span class="stat-commit-label">External cross-version review</span>
-            <a href="https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/38#issuecomment-7224985678" target="_blank" rel="noopener noreferrer" class="stat-commit-hash">
+            <a href={nexus.crossVersionReview} target="_blank" rel="noopener noreferrer" class="stat-commit-hash">
               PR #38 ↗
             </a>
             <p class="stat-note">Identified a portability limitation in a test across Python versions. Not resolved; not presented as certification.</p>
           </div>
 
-          <a href={nexus.actions} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="margin-top: var(--space-5); width: 100%; justify-content: center;">
+          <a href={nexus.actions} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm stats-action">
             View CI runs ↗
           </a>
-        </div>
+        </aside>
       </div>
     </article>
 
@@ -179,7 +179,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
           <div class="housing-tech">
             {housing.tech.map(t => <span class="tag">{t}</span>)}
           </div>
-          <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4);">
+          <div class="housing-doc-links">
             <a href={housing.modelCard} target="_blank" rel="noopener noreferrer" class="doc-link">Model card ↗</a>
             <a href={housing.validation} target="_blank" rel="noopener noreferrer" class="doc-link">Validation run ↗</a>
           </div>
@@ -190,28 +190,28 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
           <h4 class="metrics-title">Recorded metrics</h4>
           <div class="metrics-grid">
             <div class="metric">
-              <span class="metric-value">0.616</span>
+              <span class="metric-value">{housing.metrics.r2.toFixed(6)}</span>
               <span class="metric-label">R² score</span>
             </div>
             <div class="metric">
-              <span class="metric-value">70,925</span>
+              <span class="metric-value">{housing.metrics.rmse.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               <span class="metric-label">RMSE (USD)</span>
             </div>
             <div class="metric">
-              <span class="metric-value">51,215</span>
+              <span class="metric-value">{housing.metrics.mae.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               <span class="metric-label">MAE (USD)</span>
             </div>
             <div class="metric">
-              <span class="metric-value">16,512</span>
+              <span class="metric-value">{housing.metrics.trainSamples.toLocaleString('en-US')}</span>
               <span class="metric-label">training samples</span>
             </div>
             <div class="metric">
-              <span class="metric-value">4,128</span>
+              <span class="metric-value">{housing.metrics.holdoutSamples.toLocaleString('en-US')}</span>
               <span class="metric-label">holdout samples</span>
             </div>
             <div class="metric">
-              <span class="metric-value">80/20</span>
-              <span class="metric-label">split · seed 42</span>
+              <span class="metric-value">{housing.metrics.split}</span>
+              <span class="metric-label">fixed split · random_state {housing.metrics.randomState}</span>
             </div>
           </div>
         </div>
@@ -270,7 +270,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
 
 .nexus-body {
   display: grid;
-  grid-template-columns: 1fr 280px;
+  grid-template-columns: 1fr 290px;
   gap: var(--space-8);
 }
 
@@ -348,7 +348,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
   align-items: flex-start;
   gap: var(--space-2);
   font-size: var(--font-size-sm);
-  color: var(--color-text-faint);
+  color: var(--color-text-muted);
   background: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -357,7 +357,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
   max-width: 100%;
 }
 
-.disclaimer svg { flex-shrink: 0; margin-top: 2px; }
+.disclaimer svg { flex-shrink: 0; margin-top: 2px; color: var(--color-text-faint); }
 
 /* Doc links */
 .nexus-docs {
@@ -396,7 +396,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
 }
 
 .stats-date {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--color-text-faint);
   margin-bottom: var(--space-5);
 }
@@ -443,10 +443,16 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
 }
 
 .stat-note {
-  font-size: 0.72rem;
-  color: var(--color-text-faint);
-  line-height: 1.4;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
   margin-top: var(--space-1);
+}
+
+.stats-action {
+  margin-top: var(--space-5);
+  width: 100%;
+  justify-content: center;
 }
 
 /* Housing card */
@@ -475,7 +481,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
 
 .housing-body {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: 1fr 340px;
   gap: var(--space-8);
 }
 
@@ -488,6 +494,13 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.housing-doc-links {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
   margin-top: var(--space-4);
 }
 
@@ -529,7 +542,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
 }
 
 .metric-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--color-text-faint);
 }
 
@@ -541,13 +554,14 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
 
 @media (max-width: 1024px) {
   .nexus-body { grid-template-columns: 1fr; }
-  .nexus-stats { flex-direction: row; flex-wrap: wrap; gap: var(--space-5); }
-  .stat-item { min-width: 120px; }
+  .nexus-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); align-items: start; }
+  .stats-title, .stats-date, .stats-action { grid-column: 1 / -1; }
   .housing-body { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
   .nexus-card { padding: var(--space-5); }
+  .nexus-stats { display: flex; flex-direction: column; }
   .features-grid { grid-template-columns: 1fr; }
   .pipeline { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
   .pipeline-arrow { transform: rotate(90deg); }

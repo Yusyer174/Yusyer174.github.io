@@ -36,8 +36,8 @@ import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
               <p class="contrib-work">{c.contribution}</p>
               <div class="contrib-prs">
                 {c.prs.map((pr) => (
-                  <a href={pr} target="_blank" rel="noopener noreferrer" class="pr-link">
-                    PR {pr.includes('#issuecomment') ? `review` : `#${pr.split('/pull/')[1]?.split('#')[0]}`}
+                  <a href={pr.url} target="_blank" rel="noopener noreferrer" class="pr-link">
+                    {pr.label}
                   </a>
                 ))}
               </div>
@@ -48,7 +48,7 @@ import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
     </div>
 
     <!-- My contributions elsewhere -->
-    <div class="contrib-block">
+    <div class="contrib-block contrib-block-last">
       <h3 class="contrib-block-title">My contributions to external projects</h3>
       <p class="contrib-note">
         Open pull requests to projects aligned with AI evaluation and testing. Both pending review at last check.
@@ -77,6 +77,10 @@ import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
 <style>
 .contrib-block {
   margin-bottom: var(--space-12);
+}
+
+.contrib-block-last {
+  margin-bottom: 0;
 }
 
 .contrib-block-title {
@@ -178,7 +182,7 @@ import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
 .contrib-repo-name:hover { color: var(--color-accent); }
 
 .status-badge {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -188,9 +192,9 @@ import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
 }
 
 .status-pending {
-  background: rgba(234, 179, 8, 0.1);
-  color: #ca8a04;
-  border-color: rgba(234, 179, 8, 0.3);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border-color: var(--color-warning-border);
 }
 
 .my-contrib-desc {

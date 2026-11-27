@@ -1,5 +1,5 @@
 ---
-// Hero section — no external images, all SVG
+import { SITE, NEXUS_PROJECT } from '../data/site';
 ---
 
 <section class="hero section" id="home">
@@ -9,9 +9,7 @@
         <span class="tag">AI Evaluation · Open Source</span>
       </div>
       <h1 class="hero-title">
-        Building reliable<br/>
-        <span class="hero-title-accent">AI systems</span> through<br/>
-        experimentation and<br/>open source.
+        Building reliable{' '}<span class="hero-title-accent">AI systems</span>{' '}through experimentation and open source.
       </h1>
       <p class="hero-subtitle">
         Technology student exploring Python, machine learning and AI-agent evaluation
@@ -24,7 +22,7 @@
             <path d="M5 12h14M12 5l7 7-7 7"/>
           </svg>
         </a>
-        <a href="https://yusyer174.github.io/Nexus-Agent-Evaluation/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <a href={NEXUS_PROJECT.demo} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
           Try the NEXUS Lab
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -32,7 +30,7 @@
             <line x1="10" y1="14" x2="21" y2="3"/>
           </svg>
         </a>
-        <a href="https://github.com/Yusyer174" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
           </svg>
@@ -43,114 +41,103 @@
 
     <!-- Hero graphic: Evaluation pipeline visualization -->
     <div class="hero-graphic" aria-hidden="true">
-      <svg class="hero-svg" viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="hero-svg" viewBox="0 0 460 340" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="bg-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="var(--color-accent)" stop-opacity="0.08"/>
+            <stop offset="0%" stop-color="var(--color-accent)" stop-opacity="0.1"/>
             <stop offset="100%" stop-color="var(--color-accent)" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="var(--color-accent)" stop-opacity="0.6"/>
-            <stop offset="100%" stop-color="var(--color-teal)" stop-opacity="0.6"/>
-          </linearGradient>
         </defs>
 
         <!-- Background radial glow -->
-        <ellipse cx="210" cy="180" rx="200" ry="160" fill="url(#bg-glow)"/>
+        <ellipse cx="230" cy="170" rx="220" ry="150" fill="url(#bg-glow)"/>
 
-        <!-- Grid lines (subtle) -->
+        <!-- Subtle grid -->
         <g opacity="0.07" stroke="var(--color-accent)" stroke-width="0.5">
-          <line x1="0" y1="60" x2="420" y2="60"/><line x1="0" y1="120" x2="420" y2="120"/>
-          <line x1="0" y1="180" x2="420" y2="180"/><line x1="0" y1="240" x2="420" y2="240"/>
-          <line x1="0" y1="300" x2="420" y2="300"/>
-          <line x1="70" y1="0" x2="70" y2="360"/><line x1="140" y1="0" x2="140" y2="360"/>
-          <line x1="210" y1="0" x2="210" y2="360"/><line x1="280" y1="0" x2="280" y2="360"/>
-          <line x1="350" y1="0" x2="350" y2="360"/>
+          <line x1="0" y1="60" x2="460" y2="60"/><line x1="0" y1="120" x2="460" y2="120"/>
+          <line x1="0" y1="180" x2="460" y2="180"/><line x1="0" y1="240" x2="460" y2="240"/>
+          <line x1="0" y1="300" x2="460" y2="300"/>
+          <line x1="76" y1="0" x2="76" y2="340"/><line x1="153" y1="0" x2="153" y2="340"/>
+          <line x1="230" y1="0" x2="230" y2="340"/><line x1="307" y1="0" x2="307" y2="340"/>
+          <line x1="384" y1="0" x2="384" y2="340"/>
         </g>
 
-        <!-- Connector lines (pipeline flow) -->
-        <path d="M105 120 L150 120" stroke="url(#line-grad)" stroke-width="1.5" stroke-dasharray="4 2"/>
-        <path d="M200 120 L240 120" stroke="url(#line-grad)" stroke-width="1.5" stroke-dasharray="4 2"/>
-        <path d="M290 120 L330 120" stroke="url(#line-grad)" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <!-- Pipeline Node 1: Test Cases (x: 12..100) -->
+        <rect x="12" y="88" width="88" height="58" rx="8" fill="var(--color-bg-card)" stroke="var(--color-border)" stroke-width="1"/>
+        <circle cx="28" cy="105" r="5" fill="var(--color-accent)" fill-opacity="0.25"/>
+        <circle cx="28" cy="105" r="2.5" fill="var(--color-accent)"/>
+        <text x="38" y="104" font-size="8.5" font-weight="600" fill="var(--color-text)" font-family="system-ui">Test</text>
+        <text x="38" y="114" font-size="8.5" font-weight="600" fill="var(--color-text)" font-family="system-ui">Cases</text>
+        <rect x="22" y="128" width="10" height="7" rx="1.5" fill="var(--color-accent)" fill-opacity="0.55"/>
+        <rect x="35" y="124" width="10" height="11" rx="1.5" fill="var(--color-accent)" fill-opacity="0.4"/>
+        <rect x="48" y="126" width="10" height="9" rx="1.5" fill="var(--color-accent)" fill-opacity="0.35"/>
+        <rect x="61" y="122" width="10" height="13" rx="1.5" fill="var(--color-accent)" fill-opacity="0.6"/>
+        <rect x="74" y="125" width="10" height="10" rx="1.5" fill="var(--color-accent)" fill-opacity="0.45"/>
 
-        <!-- Node 1: Test Cases -->
-        <rect x="30" y="96" width="75" height="48" rx="8" fill="var(--color-bg-card)" stroke="var(--color-border)" stroke-width="1"/>
-        <circle cx="52" cy="120" r="6" fill="var(--color-accent)" fill-opacity="0.3"/>
-        <circle cx="52" cy="120" r="3" fill="var(--color-accent)"/>
-        <text x="62" y="116" font-size="7" fill="var(--color-text-muted)" font-family="system-ui">Test</text>
-        <text x="62" y="126" font-size="7" fill="var(--color-text-muted)" font-family="system-ui">Cases</text>
-        <!-- mini bars -->
-        <rect x="35" y="134" width="8" height="4" rx="1" fill="var(--color-accent)" fill-opacity="0.5"/>
-        <rect x="45" y="130" width="8" height="8" rx="1" fill="var(--color-accent)" fill-opacity="0.4"/>
-        <rect x="55" y="132" width="8" height="6" rx="1" fill="var(--color-accent)" fill-opacity="0.3"/>
-        <rect x="65" y="128" width="8" height="10" rx="1" fill="var(--color-accent)" fill-opacity="0.5"/>
-        <rect x="75" y="131" width="8" height="7" rx="1" fill="var(--color-accent)" fill-opacity="0.4"/>
+        <!-- Arrow 1 (x: 100..124) -->
+        <line x1="100" y1="117" x2="118" y2="117" stroke="var(--color-accent)" stroke-width="1.5" stroke-opacity="0.75"/>
+        <polygon points="124,117 117,113.5 117,120.5" fill="var(--color-accent)" fill-opacity="0.85"/>
 
-        <!-- Arrow 1 -->
-        <path d="M108 118 L144 118" stroke="var(--color-accent)" stroke-width="1.5" stroke-opacity="0.7"/>
-        <polygon points="145,118 140,115 140,121" fill="var(--color-accent)" fill-opacity="0.7"/>
+        <!-- Pipeline Node 2: Agent Declarations (x: 124..220) -->
+        <rect x="124" y="88" width="96" height="58" rx="8" fill="var(--color-bg-card)" stroke="var(--color-accent)" stroke-width="1" stroke-opacity="0.55"/>
+        <text x="172" y="106" font-size="8.5" font-weight="600" fill="var(--color-text)" font-family="system-ui" text-anchor="middle">Agent</text>
+        <text x="172" y="116" font-size="8.5" font-weight="600" fill="var(--color-text)" font-family="system-ui" text-anchor="middle">Declarations</text>
+        <rect x="136" y="125" width="36" height="2.5" rx="1" fill="var(--color-accent)" fill-opacity="0.5"/>
+        <rect x="136" y="130" width="26" height="2.5" rx="1" fill="var(--color-teal)" fill-opacity="0.5"/>
+        <rect x="136" y="135" width="32" height="2.5" rx="1" fill="var(--color-accent)" fill-opacity="0.35"/>
+        <rect x="177" y="125" width="31" height="2.5" rx="1" fill="var(--color-teal)" fill-opacity="0.5"/>
+        <rect x="177" y="130" width="24" height="2.5" rx="1" fill="var(--color-accent)" fill-opacity="0.35"/>
+        <rect x="177" y="135" width="29" height="2.5" rx="1" fill="var(--color-teal)" fill-opacity="0.5"/>
 
-        <!-- Node 2: Agent Declarations -->
-        <rect x="150" y="96" width="90" height="48" rx="8" fill="var(--color-bg-card)" stroke="var(--color-accent)" stroke-width="1" stroke-opacity="0.5"/>
-        <text x="195" y="116" font-size="7.5" fill="var(--color-text-muted)" font-family="system-ui" text-anchor="middle">Agent</text>
-        <text x="195" y="126" font-size="7.5" fill="var(--color-text-muted)" font-family="system-ui" text-anchor="middle">Declarations</text>
-        <!-- JSON-like lines -->
-        <rect x="158" y="132" width="40" height="2" rx="1" fill="var(--color-accent)" fill-opacity="0.4"/>
-        <rect x="158" y="136" width="28" height="2" rx="1" fill="var(--color-teal)" fill-opacity="0.4"/>
-        <rect x="158" y="140" width="34" height="2" rx="1" fill="var(--color-accent)" fill-opacity="0.3"/>
-        <rect x="195" y="132" width="38" height="2" rx="1" fill="var(--color-teal)" fill-opacity="0.4"/>
-        <rect x="195" y="136" width="30" height="2" rx="1" fill="var(--color-accent)" fill-opacity="0.3"/>
-        <rect x="195" y="140" width="36" height="2" rx="1" fill="var(--color-teal)" fill-opacity="0.4"/>
+        <!-- Arrow 2 (x: 220..244) -->
+        <line x1="220" y1="117" x2="238" y2="117" stroke="var(--color-accent)" stroke-width="1.5" stroke-opacity="0.75"/>
+        <polygon points="244,117 237,113.5 237,120.5" fill="var(--color-accent)" fill-opacity="0.85"/>
 
-        <!-- Arrow 2 -->
-        <path d="M243 118 L276 118" stroke="var(--color-accent)" stroke-width="1.5" stroke-opacity="0.7"/>
-        <polygon points="277,118 272,115 272,121" fill="var(--color-accent)" fill-opacity="0.7"/>
+        <!-- Pipeline Node 3: Deterministic Evaluator (x: 244..342) -->
+        <rect x="244" y="82" width="98" height="70" rx="8" fill="var(--color-bg-card)" stroke="var(--color-teal)" stroke-width="1.5" stroke-opacity="0.8"/>
+        <circle cx="293" cy="103" r="10" fill="var(--color-teal)" fill-opacity="0.16"/>
+        <path d="M287 103 L291.5 107.5 L299 99" stroke="var(--color-teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="293" y="125" font-size="8.5" font-weight="600" fill="var(--color-text)" font-family="system-ui" text-anchor="middle">Deterministic</text>
+        <text x="293" y="136" font-size="8.5" font-weight="600" fill="var(--color-teal)" font-family="system-ui" text-anchor="middle">Evaluator</text>
 
-        <!-- Node 3: Evaluator -->
-        <rect x="240" y="90" width="90" height="60" rx="8" fill="var(--color-bg-card)" stroke="var(--color-teal)" stroke-width="1.5" stroke-opacity="0.7"/>
-        <circle cx="285" cy="110" r="10" fill="var(--color-teal)" fill-opacity="0.15"/>
-        <path d="M279 110 L284 115 L291 106" stroke="var(--color-teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="285" y="128" font-size="7.5" fill="var(--color-text-muted)" font-family="system-ui" text-anchor="middle">Deterministic</text>
-        <text x="285" y="138" font-size="7.5" fill="var(--color-text-muted)" font-family="system-ui" text-anchor="middle">Evaluator</text>
+        <!-- Arrow 3 (x: 342..366) -->
+        <line x1="342" y1="117" x2="360" y2="117" stroke="var(--color-teal)" stroke-width="1.5" stroke-opacity="0.8"/>
+        <polygon points="366,117 359,113.5 359,120.5" fill="var(--color-teal)" fill-opacity="0.9"/>
 
-        <!-- Arrow 3 -->
-        <path d="M333 118 L366 118" stroke="var(--color-teal)" stroke-width="1.5" stroke-opacity="0.7"/>
-        <polygon points="367,118 362,115 362,121" fill="var(--color-teal)" fill-opacity="0.7"/>
+        <!-- Pipeline Node 4: Validation Report (x: 366..448) -->
+        <rect x="366" y="88" width="82" height="58" rx="8" fill="var(--color-bg-card)" stroke="var(--color-border)" stroke-width="1"/>
+        <circle cx="432" cy="102" r="4" fill="var(--color-teal)" fill-opacity="0.35"/>
+        <circle cx="432" cy="102" r="2" fill="var(--color-teal)"/>
+        <text x="377" y="110" font-size="8.5" font-weight="600" fill="var(--color-text)" font-family="system-ui">Validation</text>
+        <text x="377" y="121" font-size="8.5" font-weight="600" fill="var(--color-text)" font-family="system-ui">Report</text>
+        <rect x="377" y="130" width="22" height="3.5" rx="1.5" fill="var(--color-teal)" fill-opacity="0.6"/>
+        <rect x="403" y="130" width="14" height="3.5" rx="1.5" fill="var(--color-teal)" fill-opacity="0.35"/>
+        <rect x="421" y="130" width="16" height="3.5" rx="1.5" fill="var(--color-teal)" fill-opacity="0.45"/>
 
-        <!-- Node 4: Report -->
-        <rect x="330" y="96" width="80" height="48" rx="8" fill="var(--color-bg-card)" stroke="var(--color-border)" stroke-width="1"/>
-        <circle cx="380" cy="108" r="4" fill="var(--color-teal)" fill-opacity="0.4"/>
-        <circle cx="380" cy="108" r="2" fill="var(--color-teal)"/>
-        <text x="362" y="122" font-size="7" fill="var(--color-text-muted)" font-family="system-ui">Validation</text>
-        <text x="362" y="132" font-size="7" fill="var(--color-text-muted)" font-family="system-ui">Report</text>
-        <rect x="338" y="136" width="12" height="3" rx="1" fill="var(--color-teal)" fill-opacity="0.5"/>
-        <rect x="353" y="136" width="8" height="3" rx="1" fill="var(--color-teal)" fill-opacity="0.3"/>
-        <rect x="364" y="136" width="10" height="3" rx="1" fill="var(--color-teal)" fill-opacity="0.4"/>
+        <!-- Connecting lines from pipeline to evidence badges -->
+        <path d="M172 146 L94 210" stroke="var(--color-accent)" stroke-width="0.9" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+        <path d="M293 152 L230 210" stroke="var(--color-teal)" stroke-width="0.9" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+        <path d="M407 146 L366 210" stroke="var(--color-teal)" stroke-width="0.9" stroke-opacity="0.3" stroke-dasharray="3 3"/>
 
-        <!-- Bottom stats badges -->
-        <rect x="50" y="210" width="90" height="32" rx="6" fill="var(--color-bg-card)" stroke="var(--color-border)"/>
-        <text x="95" y="224" font-size="11" font-weight="600" fill="var(--color-accent)" text-anchor="middle" font-family="system-ui">4 contributors</text>
-        <text x="95" y="236" font-size="7" fill="var(--color-text-faint)" text-anchor="middle" font-family="system-ui">external collaborators</text>
+        <!-- Bottom verifiable stats badges -->
+        <rect x="36" y="210" width="116" height="40" rx="7" fill="var(--color-bg-card)" stroke="var(--color-border)"/>
+        <text x="94" y="227" font-size="11.5" font-weight="600" fill="var(--color-accent)" text-anchor="middle" font-family="system-ui">4 contributors</text>
+        <text x="94" y="240" font-size="8" fill="var(--color-text-muted)" text-anchor="middle" font-family="system-ui">external collaborators</text>
 
-        <rect x="165" y="210" width="90" height="32" rx="6" fill="var(--color-bg-card)" stroke="var(--color-border)"/>
-        <text x="210" y="224" font-size="11" font-weight="600" fill="var(--color-teal)" text-anchor="middle" font-family="system-ui">5 merged PRs</text>
-        <text x="210" y="236" font-size="7" fill="var(--color-text-faint)" text-anchor="middle" font-family="system-ui">external contributions</text>
+        <rect x="172" y="210" width="116" height="40" rx="7" fill="var(--color-bg-card)" stroke="var(--color-border)"/>
+        <text x="230" y="227" font-size="11.5" font-weight="600" fill="var(--color-teal)" text-anchor="middle" font-family="system-ui">5 merged PRs</text>
+        <text x="230" y="240" font-size="8" fill="var(--color-text-muted)" text-anchor="middle" font-family="system-ui">external contributions</text>
 
-        <rect x="280" y="210" width="90" height="32" rx="6" fill="var(--color-bg-card)" stroke="var(--color-border)"/>
-        <text x="325" y="224" font-size="11" font-weight="600" fill="var(--color-accent)" text-anchor="middle" font-family="system-ui">7 workflows ✓</text>
-        <text x="325" y="236" font-size="7" fill="var(--color-text-faint)" text-anchor="middle" font-family="system-ui">passing on main</text>
+        <rect x="308" y="210" width="116" height="40" rx="7" fill="var(--color-bg-card)" stroke="var(--color-border)"/>
+        <text x="366" y="227" font-size="11.5" font-weight="600" fill="var(--color-accent)" text-anchor="middle" font-family="system-ui">7 workflows ✓</text>
+        <text x="366" y="240" font-size="8" fill="var(--color-text-muted)" text-anchor="middle" font-family="system-ui">passing on main</text>
 
-        <!-- Connecting lines from pipeline to badges -->
-        <path d="M210 150 L95 210" stroke="var(--color-accent)" stroke-width="0.75" stroke-opacity="0.2" stroke-dasharray="3 3"/>
-        <path d="M285 155 L210 210" stroke="var(--color-teal)" stroke-width="0.75" stroke-opacity="0.2" stroke-dasharray="3 3"/>
-        <path d="M370 148 L325 210" stroke="var(--color-teal)" stroke-width="0.75" stroke-opacity="0.2" stroke-dasharray="3 3"/>
-
-        <!-- Floating indicator dots -->
-        <circle cx="30" cy="180" r="2" fill="var(--color-accent)" fill-opacity="0.5" class="pulse-dot"/>
-        <circle cx="390" cy="180" r="2" fill="var(--color-teal)" fill-opacity="0.5" class="pulse-dot"/>
-        <circle cx="210" cy="60" r="2" fill="var(--color-accent)" fill-opacity="0.4" class="pulse-dot"/>
-        <circle cx="150" cy="300" r="2" fill="var(--color-teal)" fill-opacity="0.3" class="pulse-dot"/>
-        <circle cx="310" cy="300" r="2" fill="var(--color-accent)" fill-opacity="0.3" class="pulse-dot"/>
+        <!-- Ambient evidence nodes -->
+        <circle cx="34" cy="180" r="2" fill="var(--color-accent)" fill-opacity="0.5" class="pulse-dot"/>
+        <circle cx="428" cy="180" r="2" fill="var(--color-teal)" fill-opacity="0.5" class="pulse-dot"/>
+        <circle cx="230" cy="48" r="2" fill="var(--color-accent)" fill-opacity="0.4" class="pulse-dot"/>
+        <circle cx="150" cy="292" r="2" fill="var(--color-teal)" fill-opacity="0.35" class="pulse-dot"/>
+        <circle cx="320" cy="292" r="2" fill="var(--color-accent)" fill-opacity="0.35" class="pulse-dot"/>
       </svg>
     </div>
   </div>
@@ -158,7 +145,7 @@
 
 <style>
 .hero {
-  padding-top: var(--space-20);
+  padding-top: var(--space-16);
   padding-bottom: var(--space-20);
   position: relative;
   overflow: hidden;
@@ -174,17 +161,17 @@
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-12);
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: var(--space-10);
   align-items: center;
-  min-height: 520px;
+  min-height: 500px;
 }
 
 .hero-eyebrow { margin-bottom: var(--space-5); }
 
 .hero-title {
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.1;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.12;
   font-weight: 700;
   letter-spacing: -0.025em;
   margin-bottom: var(--space-6);
@@ -203,7 +190,7 @@
   color: var(--color-text-muted);
   line-height: 1.65;
   margin-bottom: var(--space-8);
-  max-width: 50ch;
+  max-width: 52ch;
 }
 
 .hero-actions {
@@ -220,7 +207,7 @@
 
 .hero-svg {
   width: 100%;
-  max-width: 420px;
+  max-width: 460px;
   height: auto;
 }
 
@@ -235,15 +222,15 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .hero-inner {
     grid-template-columns: 1fr;
-    gap: var(--space-10);
+    gap: var(--space-8);
     min-height: auto;
   }
   .hero-graphic { order: -1; }
-  .hero-svg { max-width: 340px; }
-  .hero-title { font-size: 2rem; }
+  .hero-svg { max-width: 420px; }
+  .hero-title { font-size: 2.1rem; }
 }
 
 @media (max-width: 480px) {

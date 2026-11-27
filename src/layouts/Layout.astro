@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
 
 interface Props {
   title?: string;
@@ -10,12 +11,14 @@ interface Props {
 }
 
 const {
-  title = 'Yus-Builds — AI Evaluation & Open Source',
-  description = 'Technology student exploring Python, machine learning and AI-agent evaluation through reproducible projects, rigorous testing and open-source collaboration.',
+  title = SITE.title,
+  description = SITE.description,
   image = '/og-image.svg',
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, 'https://yusyer174.github.io');
+const baseSite = Astro.site ?? SITE.url;
+const canonicalURL = new URL(Astro.url.pathname, baseSite);
+const imageURL = new URL(image, baseSite);
 ---
 
 <!doctype html>
@@ -28,7 +31,7 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://yusyer174.github.io');
     <!-- Primary Meta -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Yus-Builds" />
+    <meta name="author" content={SITE.name} />
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph -->
@@ -36,14 +39,14 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://yusyer174.github.io');
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, 'https://yusyer174.github.io')} />
-    <meta property="og:site_name" content="Yus-Builds" />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:site_name" content={SITE.name} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(image, 'https://yusyer174.github.io')} />
+    <meta name="twitter:image" content={imageURL} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

@@ -18,7 +18,10 @@ export interface NexusProject {
   quickstart: string;
   integration: string;
   contributing: string;
+  issues: string;
+  feedbackIssue: string;
   actions: string;
+  crossVersionReview: string;
   features: string[];
   stats: {
     contributors: number;
@@ -60,13 +63,17 @@ export const NEXUS_PROJECT: NexusProject = {
   name: 'NEXUS Agent Evaluation',
   tagline: 'Deterministic evaluator for structured AI-agent declarations',
   description:
-    'A dependency-free Python evaluator designed to check structured AI-agent declarations against explicit test cases, including decisions, requested actions and evidence identifiers.',
+    'NEXUS Agent Evaluation is a dependency-free Python evaluator designed to check structured AI-agent declarations against explicit test cases, including decisions, requested actions and evidence identifiers.',
   repo: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation',
   demo: 'https://yusyer174.github.io/Nexus-Agent-Evaluation/',
   quickstart: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/blob/main/docs/TRY_IT.md',
   integration: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/blob/main/docs/INTEGRATION.md',
   contributing: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/blob/main/CONTRIBUTING.md',
+  issues: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/issues',
+  feedbackIssue: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/issues/8',
   actions: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/actions',
+  crossVersionReview:
+    'https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/38#issuecomment-7224985678',
   features: [
     'Deterministic evaluation',
     'Structured declaration validation',
@@ -95,7 +102,7 @@ export const NEXUS_PROJECT: NexusProject = {
 
 export const HOUSING_PROJECT: HousingProject = {
   id: 'housing',
-  name: 'California Housing — ML Portfolio',
+  name: 'California Housing — Machine Learning Portfolio',
   tagline: 'Reproducible ML baseline on historical housing data',
   description:
     'An educational supervised machine-learning baseline for predicting historical California housing values using scikit-learn and reproducible preprocessing.',
@@ -113,34 +120,58 @@ export const HOUSING_PROJECT: HousingProject = {
   },
   disclaimer:
     'Educational experiment on historical data. Not a housing valuation service or a model validated for real economic decisions.',
-  tech: ['Python', 'scikit-learn', 'NumPy', 'pandas', 'Linear Regression'],
+  tech: [
+    'Python',
+    'scikit-learn',
+    'NumPy',
+    'pandas',
+    'Linear regression',
+    'Data preprocessing',
+    'Model evaluation',
+  ],
   featured: false,
 };
 
-export const CONTRIBUTORS = [
+export interface ContributorItem {
+  username: string;
+  contribution: string;
+  prs: { label: string; url: string }[];
+}
+
+export const CONTRIBUTORS: ContributorItem[] = [
   {
     username: 'Arniedude5342',
     contribution: 'Duplicate JSON key regression test',
-    prs: ['https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/16'],
+    prs: [
+      { label: 'PR #16', url: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/16' },
+    ],
   },
   {
     username: 'MohamedYasir-006',
     contribution: 'Duplicate evidence validation tests',
-    prs: ['https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/20'],
+    prs: [
+      { label: 'PR #20', url: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/20' },
+    ],
   },
   {
     username: 'Aadithya-kl',
-    contribution: 'CLI pass-rate boundaries, invalid UTF-8 regression tests and external cross-version review',
+    contribution:
+      'CLI pass-rate boundaries, invalid UTF-8 regression tests and external cross-version review',
     prs: [
-      'https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/26',
-      'https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/27',
-      'https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/38#issuecomment-7224985678',
+      { label: 'PR #26', url: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/26' },
+      { label: 'PR #27', url: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/27' },
+      {
+        label: 'PR #38 review',
+        url: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/38#issuecomment-7224985678',
+      },
     ],
   },
   {
     username: 'jwalith4418-Mj',
     contribution: 'Optional metadata and required prediction fields',
-    prs: ['https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/28'],
+    prs: [
+      { label: 'PR #28', url: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/28' },
+    ],
   },
 ];
 
@@ -165,5 +196,11 @@ export const TOOLKIT = {
   programming: ['Python', 'Git'],
   ml: ['scikit-learn', 'NumPy', 'pandas'],
   quality: ['unittest', 'GitHub Actions', 'Regression testing', 'Reproducible fixtures'],
-  learning: ['AI-agent evaluation', 'Software architecture', 'Local-model evaluation', 'TypeScript', 'Web development'],
+  learning: [
+    'AI-agent evaluation',
+    'Software architecture',
+    'Local-model evaluation',
+    'TypeScript',
+    'Web development',
+  ],
 };
