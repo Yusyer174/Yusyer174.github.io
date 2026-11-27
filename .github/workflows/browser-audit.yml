@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   browser-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +34,7 @@ jobs:
           npm install --prefix "$AUDIT_TOOLS" --no-audit --no-fund playwright@1.55.0 lighthouse@12.6.0
           node "$AUDIT_TOOLS/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Start local preview
+        id: preview
         run: |
           mkdir -p audit-results
           npm run preview -- --host 127.0.0.1 --port 4173 > audit-results/preview.log 2>&1 &
@@ -45,7 +46,7 @@ jobs:
       - name: Browser, responsive and link checks
         run: node scripts/browser-audit.mjs
       - name: Lighthouse mobile and desktop
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' }}
         run: |
           mkdir -p audit-results
           export CHROME_PATH="$(node -e 'console.log(require(process.env.AUDIT_TOOLS+"/node_modules/playwright").chromium.executablePath())')"
