@@ -41,12 +41,14 @@ const imageURL = new URL(image, baseSite);
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageURL} />
     <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image:alt" content="Yus-Builds — AI evaluation and open-source portfolio" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
+    <meta name="twitter:image:alt" content="Yus-Builds — AI evaluation and open-source portfolio" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -54,9 +56,10 @@ const imageURL = new URL(image, baseSite);
     <!-- Theme init (avoid flash) -->
     <script is:inline>
       (function () {
-        const stored = localStorage.getItem('theme');
+        let stored = null;
+        try { stored = localStorage.getItem('theme'); } catch { /* storage unavailable */ }
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = stored || (prefersDark ? 'dark' : 'light');
+        const theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
@@ -64,7 +67,7 @@ const imageURL = new URL(image, baseSite);
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <Nav />
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer />

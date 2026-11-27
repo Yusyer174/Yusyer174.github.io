@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   /* Colors — dark mode defaults */
   --color-bg: #0d1117;
   --color-bg-secondary: #161b22;
@@ -63,6 +64,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --color-bg: #f8fafc;
   --color-bg-secondary: #f1f5f9;
   --color-bg-card: #ffffff;
@@ -103,6 +105,7 @@ html {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -267,7 +270,7 @@ img { max-width: 100%; height: auto; }
 /* Grid utilities */
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-6);
 }
 
@@ -304,7 +307,7 @@ img { max-width: 100%; height: auto; }
 
 /* Skip link */
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: -100%;
   left: var(--space-4);
   background: var(--color-accent);

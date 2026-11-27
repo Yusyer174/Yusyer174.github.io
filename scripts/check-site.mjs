@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+const html = readFileSync('dist/index.html', 'utf8');
+const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+const robots = readFileSync('dist/robots.txt', 'utf8');
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+assert.equal(new Set(ids).size, ids.length, 'Duplicate HTML IDs');
+for (const id of ['main-content','home','projects','open-source','about','collaborate']) assert.ok(ids.includes(id), 'Missing section: '+id);
+for (const [,id] of html.matchAll(/\bhref="\/?#([^"]+)"/g)) assert.ok(ids.includes(id), 'Missing anchor: '+id);
+assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, 'Expected one main heading');
+assert.match(html, /<link[^>]*rel="canonical"[^>]*href="https:\/\/yusyer174\.github\.io\/"|<link[^>]*href="https:\/\/yusyer174\.github\.io\/"[^>]*rel="canonical"/);
+assert.ok(existsSync('dist/favicon.svg'), 'Missing favicon');
+assert.ok(existsSync('dist/og-image.svg'), 'Missing social image');
+assert.ok(sitemap.includes('<loc>https://yusyer174.github.io/</loc>'), 'Missing homepage in sitemap');
+assert.ok(robots.includes('Sitemap: https://yusyer174.github.io/sitemap.xml'), 'Missing sitemap directive');
+console.log('Portfolio static checks passed');

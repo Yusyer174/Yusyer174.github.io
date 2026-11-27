@@ -37,23 +37,9 @@ npx astro check
 
 The site deploys automatically via GitHub Actions when a commit is pushed to `main`.
 
-To publish manually for the first time:
+The existing repository is configured for a user-site deployment. In repository Settings → Pages, use **GitHub Actions** as the publishing source. Push changes to `main` or manually dispatch the existing workflow; do not recreate the repository. The build publishes `dist/`.
 
-```bash
-# 1. Create the repository Yusyer174/Yusyer174.github.io on GitHub
-
-# 2. Initialize and push from this directory
-git init
-git add .
-git commit -m "Initial portfolio build"
-git remote add origin https://github.com/Yusyer174/Yusyer174.github.io.git
-git branch -M main
-git push -u origin main
-
-# 3. In GitHub repository settings:
-#    Settings → Pages → Source → GitHub Actions
-#    The workflow will run automatically on the next push.
-```
+After publishing, verify the live URL, internal navigation and the browser layout. `public/robots.txt` and `public/sitemap.xml` are included in the static output.
 
 ## Content updates
 

@@ -69,7 +69,7 @@ export const NEXUS_PROJECT: NexusProject = {
   quickstart: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/blob/main/docs/TRY_IT.md',
   integration: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/blob/main/docs/INTEGRATION.md',
   contributing: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/blob/main/CONTRIBUTING.md',
-  issues: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/issues',
+  issues: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/issues?q=is%3Aissue+is%3Aopen',
   feedbackIssue: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/issues/8',
   actions: 'https://github.com/Yusyer174/Nexus-Agent-Evaluation/actions',
   crossVersionReview:
@@ -105,7 +105,7 @@ export const HOUSING_PROJECT: HousingProject = {
   name: 'California Housing — Machine Learning Portfolio',
   tagline: 'Reproducible ML baseline on historical housing data',
   description:
-    'An educational supervised machine-learning baseline for predicting historical California housing values using scikit-learn and reproducible preprocessing.',
+    'An educational linear-regression baseline for historical California median house values. Preprocessing is fitted on training data only, using a fixed 80/20 split.',
   repo: 'https://github.com/Yusyer174/house-prices-prediction-portfolio',
   modelCard: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/blob/main/MODEL_CARD.md',
   validation: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/actions/runs/43220651075',
@@ -181,7 +181,7 @@ export const MY_CONTRIBUTIONS = [
     repoUrl: 'https://github.com/hemanthkumar1012/AI-Research-Agent',
     pr: 'https://github.com/hemanthkumar1012/AI-Research-Agent/pull/2',
     description: 'Draft citation-source isolation regression test',
-    status: 'Pending review',
+    status: 'Draft PR',
   },
   {
     repo: 'RepoHeart',

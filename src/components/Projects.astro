@@ -7,7 +7,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
     <div class="section-label">Projects</div>
     <h2 class="section-title">What I'm building</h2>
     <p class="section-desc">
-      Open-source tools built with reproducibility and rigorous testing as core principles.
+      A Python evaluator for structured agent outputs and an educational machine-learning baseline, with source code and recorded validation.
     </p>
 
     <!-- NEXUS Featured Card -->
@@ -42,7 +42,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
           <p class="nexus-desc">{nexus.description}</p>
 
           <!-- Pipeline diagram -->
-          <div class="pipeline" aria-label="Evaluation pipeline: test cases to validation report">
+          <div class="pipeline" role="group" aria-label="Evaluation pipeline: test cases to validation report">
             <div class="pipeline-step">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
@@ -113,7 +113,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
         <!-- Stats sidebar -->
         <aside class="nexus-stats" aria-label="Project statistics">
           <h4 class="stats-title">Verified results</h4>
-          <p class="stats-date">Collaboration data as of {nexus.stats.date}</p>
+          <p class="stats-date">Historical snapshot: {nexus.stats.date}. CI results refer to the linked commit, not necessarily current main.</p>
 
           <div class="stat-item">
             <span class="stat-number">{nexus.stats.contributors}</span>
@@ -125,7 +125,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
           </div>
           <div class="stat-item">
             <span class="stat-number stat-green">{nexus.stats.passedWorkflows} ✓</span>
-            <span class="stat-label">workflows passing on main</span>
+            <span class="stat-label">successful workflows at reviewed commit</span>
           </div>
 
           <div class="stat-commit">
@@ -140,11 +140,11 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
             <a href={nexus.crossVersionReview} target="_blank" rel="noopener noreferrer" class="stat-commit-hash">
               PR #38 ↗
             </a>
-            <p class="stat-note">Identified a portability limitation in a test across Python versions. Not resolved; not presented as certification.</p>
+            <p class="stat-note">An independent review supported the CLI fix but found a cross-version regression-test limitation. Follow the open PR for its status.</p>
           </div>
 
           <a href={nexus.actions} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm stats-action">
-            View CI runs ↗
+            View current CI runs ↗
           </a>
         </aside>
       </div>
@@ -190,8 +190,8 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
           <h4 class="metrics-title">Recorded metrics</h4>
           <div class="metrics-grid">
             <div class="metric">
-              <span class="metric-value">{housing.metrics.r2.toFixed(6)}</span>
-              <span class="metric-label">R² score</span>
+              <span class="metric-value">{housing.metrics.r2.toFixed(4)}</span>
+              <span class="metric-label">R² (held-out data)</span>
             </div>
             <div class="metric">
               <span class="metric-value">{housing.metrics.rmse.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
@@ -211,9 +211,10 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
             </div>
             <div class="metric">
               <span class="metric-value">{housing.metrics.split}</span>
-              <span class="metric-label">fixed split · random_state {housing.metrics.randomState}</span>
+              <span class="metric-label">fixed split · seed {housing.metrics.randomState}</span>
             </div>
           </div>
+          <p class="metrics-note">R² is a regression score, not an accuracy percentage. MAE is the average absolute prediction error; RMSE gives greater weight to large errors. Geographic and temporal generalization have not been evaluated.</p>
         </div>
       </div>
     </article>
@@ -221,6 +222,9 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
 </section>
 
 <style>
+.metrics-note { margin-top: var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.5; }
+.nexus-info, .housing-desc, .metrics-card, .nexus-stats { min-width: 0; overflow-wrap: anywhere; }
+
 /* Featured NEXUS card */
 .nexus-card {
   background: var(--color-bg-card);

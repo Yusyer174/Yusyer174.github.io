@@ -9,11 +9,10 @@ import { SITE, NEXUS_PROJECT } from '../data/site';
         <span class="tag">AI Evaluation · Open Source</span>
       </div>
       <h1 class="hero-title">
-        Building reliable{' '}<span class="hero-title-accent">AI systems</span>{' '}through experimentation and open source.
+        Evaluating <span class="hero-title-accent">AI systems</span> with reproducible experiments and open-source code.
       </h1>
       <p class="hero-subtitle">
-        Technology student exploring Python, machine learning and AI-agent evaluation
-        through reproducible projects, rigorous testing and open-source collaboration.
+        I’m Yus-Builds, a technology student building Python evaluation tools and reproducible machine-learning experiments. Explore the code, tests and results behind my projects.
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">
@@ -121,16 +120,16 @@ import { SITE, NEXUS_PROJECT } from '../data/site';
 
         <!-- Bottom verifiable stats badges -->
         <rect x="36" y="210" width="116" height="40" rx="7" fill="var(--color-bg-card)" stroke="var(--color-border)"/>
-        <text x="94" y="227" font-size="11.5" font-weight="600" fill="var(--color-accent)" text-anchor="middle" font-family="system-ui">4 contributors</text>
+        <text x="94" y="227" font-size="11.5" font-weight="600" fill="var(--color-accent)" text-anchor="middle" font-family="system-ui">{NEXUS_PROJECT.stats.contributors} contributors</text>
         <text x="94" y="240" font-size="8" fill="var(--color-text-muted)" text-anchor="middle" font-family="system-ui">external collaborators</text>
 
         <rect x="172" y="210" width="116" height="40" rx="7" fill="var(--color-bg-card)" stroke="var(--color-border)"/>
-        <text x="230" y="227" font-size="11.5" font-weight="600" fill="var(--color-teal)" text-anchor="middle" font-family="system-ui">5 merged PRs</text>
+        <text x="230" y="227" font-size="11.5" font-weight="600" fill="var(--color-teal)" text-anchor="middle" font-family="system-ui">{NEXUS_PROJECT.stats.mergedPRs} merged PRs</text>
         <text x="230" y="240" font-size="8" fill="var(--color-text-muted)" text-anchor="middle" font-family="system-ui">external contributions</text>
 
         <rect x="308" y="210" width="116" height="40" rx="7" fill="var(--color-bg-card)" stroke="var(--color-border)"/>
-        <text x="366" y="227" font-size="11.5" font-weight="600" fill="var(--color-accent)" text-anchor="middle" font-family="system-ui">7 workflows ✓</text>
-        <text x="366" y="240" font-size="8" fill="var(--color-text-muted)" text-anchor="middle" font-family="system-ui">passing on main</text>
+        <text x="366" y="227" font-size="11.5" font-weight="600" fill="var(--color-accent)" text-anchor="middle" font-family="system-ui">{NEXUS_PROJECT.stats.passedWorkflows} workflows ✓</text>
+        <text x="366" y="240" font-size="8" fill="var(--color-text-muted)" text-anchor="middle" font-family="system-ui">at reviewed commit</text>
 
         <!-- Ambient evidence nodes -->
         <circle cx="34" cy="180" r="2" fill="var(--color-accent)" fill-opacity="0.5" class="pulse-dot"/>
@@ -161,7 +160,7 @@ import { SITE, NEXUS_PROJECT } from '../data/site';
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: var(--space-10);
   align-items: center;
   min-height: 500px;
@@ -228,7 +227,6 @@ import { SITE, NEXUS_PROJECT } from '../data/site';
     gap: var(--space-8);
     min-height: auto;
   }
-  .hero-graphic { order: -1; }
   .hero-svg { max-width: 420px; }
   .hero-title { font-size: 2.1rem; }
 }

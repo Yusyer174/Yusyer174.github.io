@@ -10,8 +10,7 @@ import { SITE, NEXUS_PROJECT } from '../data/site';
         <h2 class="section-title">Open to building useful open-source projects together.</h2>
         <p class="section-desc">
           I'm interested in exchanging ideas, reviewing each other's work and collaborating on
-          reliable software, machine learning and AI evaluation. I value reciprocal contributions,
-          constructive feedback and reproducible results.
+          reliable software, machine learning and AI evaluation. I welcome independent review, constructive feedback and contributions that can be reproduced.
         </p>
 
         <div class="collab-links">
@@ -148,6 +147,8 @@ import { SITE, NEXUS_PROJECT } from '../data/site';
 </section>
 
 <style>
+.collab-link-card > div:not(.collab-link-icon) { min-width: 0; overflow-wrap: anywhere; }
+
 .collaborate-inner {
   display: grid;
   grid-template-columns: 1fr 320px;
@@ -237,7 +238,6 @@ import { SITE, NEXUS_PROJECT } from '../data/site';
     grid-template-columns: 1fr;
     gap: var(--space-8);
   }
-  .collab-visual { order: -1; }
   .collab-svg { max-width: 240px; }
 }
 </style>
