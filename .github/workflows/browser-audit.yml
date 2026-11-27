@@ -1,0 +1,61 @@
+name: Portfolio browser audit
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AUDIT_TOOLS: ${{ runner.temp }}/portfolio-audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install site dependencies
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci
+      - name: Build and check static output
+        run: |
+          npx astro check
+          npm run build
+          node scripts/check-site.mjs
+      - name: Install isolated browser audit tools
+        run: |
+          npm install --prefix "$AUDIT_TOOLS" --no-audit --no-fund playwright@1.55.0 lighthouse@12.6.0
+          node "$AUDIT_TOOLS/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Start local preview
+        run: |
+          mkdir -p audit-results
+          npm run preview -- --host 127.0.0.1 --port 4173 > audit-results/preview.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Browser, responsive and link checks
+        run: node scripts/browser-audit.mjs
+      - name: Lighthouse mobile and desktop
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p audit-results
+          export CHROME_PATH="$(node -e 'console.log(require(process.env.AUDIT_TOOLS+"/node_modules/playwright").chromium.executablePath())')"
+          test -x "$CHROME_PATH"
+          node "$AUDIT_TOOLS/node_modules/lighthouse/cli/index.js" http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path=./audit-results/lighthouse-mobile.json --quiet
+          node "$AUDIT_TOOLS/node_modules/lighthouse/cli/index.js" http://127.0.0.1:4173/ --preset=desktop --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path=./audit-results/lighthouse-desktop.json --quiet
+      - name: Retain screenshots and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-audit
+          path: audit-results/
+          retention-days: 14
