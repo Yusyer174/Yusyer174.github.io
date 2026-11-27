@@ -1,0 +1,54 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0d1117"/>
+  <!-- Background pattern -->
+  <g opacity="0.06" stroke="#38bdf8" stroke-width="0.5">
+    <line x1="0" y1="90" x2="1200" y2="90"/><line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/><line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/><line x1="0" y1="540" x2="1200" y2="540"/>
+    <line x1="150" y1="0" x2="150" y2="630"/><line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="450" y1="0" x2="450" y2="630"/><line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="750" y1="0" x2="750" y2="630"/><line x1="900" y1="0" x2="900" y2="630"/>
+    <line x1="1050" y1="0" x2="1050" y2="630"/>
+  </g>
+  <!-- Radial glow -->
+  <ellipse cx="400" cy="315" rx="350" ry="280" fill="#38bdf8" fill-opacity="0.04"/>
+  <!-- Logo mark -->
+  <g transform="translate(80, 80)">
+    <polygon points="50,4 92,28 92,76 50,100 8,76 8,28" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+    <line x1="50" y1="4" x2="50" y2="100" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="8" y1="28" x2="92" y2="76" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <line x1="92" y1="28" x2="8" y2="76" stroke="#38bdf8" stroke-width="1" opacity="0.3"/>
+    <circle cx="50" cy="52" r="8" fill="#38bdf8"/>
+    <circle cx="50" cy="52" r="14" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.4"/>
+  </g>
+  <!-- Main text -->
+  <text x="80" y="260" font-family="system-ui, sans-serif" font-size="64" font-weight="700" fill="#f0f6fc">Yus-Builds</text>
+  <text x="80" y="330" font-family="system-ui, sans-serif" font-size="28" fill="#8b9cb5">AI Evaluation · Open Source · Python</text>
+  <!-- Tagline -->
+  <text x="80" y="420" font-family="system-ui, sans-serif" font-size="22" fill="#4d6174">Building reliable AI systems through</text>
+  <text x="80" y="455" font-family="system-ui, sans-serif" font-size="22" fill="#4d6174">experimentation and open source.</text>
+  <!-- URL -->
+  <text x="80" y="560" font-family="monospace, sans-serif" font-size="16" fill="#2dd4bf">yusyer174.github.io</text>
+  <!-- Right decoration: pipeline nodes -->
+  <g transform="translate(820, 180)">
+    <rect x="0" y="0" width="120" height="60" rx="8" fill="#161b22" stroke="#21303d"/>
+    <text x="60" y="30" font-size="12" fill="#8b9cb5" text-anchor="middle" font-family="system-ui">Test Cases</text>
+    <text x="60" y="46" font-size="10" fill="#4d6174" text-anchor="middle" font-family="system-ui">structured</text>
+    <line x1="120" y1="30" x2="150" y2="30" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <polygon points="151,30 146,27 146,33" fill="#38bdf8"/>
+
+    <rect x="150" y="0" width="140" height="60" rx="8" fill="#161b22" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="220" y="30" font-size="12" fill="#8b9cb5" text-anchor="middle" font-family="system-ui">Declarations</text>
+    <text x="220" y="46" font-size="10" fill="#4d6174" text-anchor="middle" font-family="system-ui">agent outputs</text>
+    <line x1="290" y1="30" x2="320" y2="30" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 2"/>
+    <polygon points="321,30 316,27 316,33" fill="#38bdf8"/>
+
+    <rect x="0" y="90" width="460" height="60" rx="8" fill="#1a2130" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="230" y="118" font-size="13" font-weight="600" fill="#2dd4bf" text-anchor="middle" font-family="system-ui">Deterministic Evaluator</text>
+    <text x="230" y="136" font-size="10" fill="#4d6174" text-anchor="middle" font-family="system-ui">dependency-free Python · NEXUS</text>
+
+    <rect x="320" y="0" width="140" height="60" rx="8" fill="#161b22" stroke="#21303d"/>
+    <text x="390" y="30" font-size="12" fill="#8b9cb5" text-anchor="middle" font-family="system-ui">Report</text>
+    <text x="390" y="46" font-size="10" fill="#4d6174" text-anchor="middle" font-family="system-ui">validation output</text>
+  </g>
+</svg>

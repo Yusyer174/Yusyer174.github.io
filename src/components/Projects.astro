@@ -1,0 +1,556 @@
+---
+import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site';
+---
+
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">What I'm building</h2>
+    <p class="section-desc">
+      Open-source tools built with reproducibility and rigorous testing as core principles.
+    </p>
+
+    <!-- NEXUS Featured Card -->
+    <article class="nexus-card" aria-labelledby="nexus-title">
+      <div class="nexus-header">
+        <div class="nexus-meta">
+          <span class="tag tag-featured">Featured Project</span>
+          <span class="tag">Python</span>
+          <span class="tag">Open Source</span>
+        </div>
+        <div class="nexus-links">
+          <a href={nexus.demo} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            Try Demo
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+          <a href={nexus.repo} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="nexus-body">
+        <div class="nexus-info">
+          <h3 id="nexus-title" class="nexus-title">{nexus.name}</h3>
+          <p class="nexus-tagline">{nexus.tagline}</p>
+          <p class="nexus-desc">{nexus.description}</p>
+
+          <!-- Pipeline diagram -->
+          <div class="pipeline" aria-label="Evaluation pipeline: test cases to report">
+            <div class="pipeline-step">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
+              </svg>
+              Test Cases
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">→</div>
+            <div class="pipeline-step">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              Agent Declarations
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">→</div>
+            <div class="pipeline-step pipeline-step-accent">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+              Deterministic Evaluator
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">→</div>
+            <div class="pipeline-step pipeline-step-teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+                <polyline points="10 17 8 17 8 15"/>
+              </svg>
+              Validation Report
+            </div>
+          </div>
+
+          <!-- Features grid -->
+          <ul class="features-grid" aria-label="Features">
+            {nexus.features.map(f => (
+              <li class="feature-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+
+          <!-- Disclaimer -->
+          <p class="disclaimer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            {nexus.disclaimer}
+          </p>
+
+          <!-- Doc links -->
+          <div class="nexus-docs">
+            <a href={nexus.quickstart} target="_blank" rel="noopener noreferrer" class="doc-link">
+              Quickstart guide ↗
+            </a>
+            <a href={nexus.integration} target="_blank" rel="noopener noreferrer" class="doc-link">
+              Integration contract ↗
+            </a>
+            <a href={nexus.contributing} target="_blank" rel="noopener noreferrer" class="doc-link">
+              Contributor guide ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats sidebar -->
+        <div class="nexus-stats" aria-label="Project statistics">
+          <h4 class="stats-title">Verified results</h4>
+          <p class="stats-date">as of {nexus.stats.date}</p>
+
+          <div class="stat-item">
+            <span class="stat-number">{nexus.stats.contributors}</span>
+            <span class="stat-label">external contributors</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">{nexus.stats.mergedPRs}</span>
+            <span class="stat-label">external PRs merged</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number stat-green">{nexus.stats.passedWorkflows} ✓</span>
+            <span class="stat-label">CI workflows passing</span>
+          </div>
+
+          <div class="stat-commit">
+            <span class="stat-commit-label">Reviewed commit</span>
+            <a href={nexus.stats.reviewCommitUrl} target="_blank" rel="noopener noreferrer" class="stat-commit-hash">
+              <code>{nexus.stats.reviewCommit.slice(0, 10)}…</code>
+            </a>
+          </div>
+
+          <div class="stat-commit" style="margin-top: var(--space-4);">
+            <span class="stat-commit-label">External cross-version review</span>
+            <a href="https://github.com/Yusyer174/Nexus-Agent-Evaluation/pull/38#issuecomment-7224985678" target="_blank" rel="noopener noreferrer" class="stat-commit-hash">
+              PR #38 ↗
+            </a>
+            <p class="stat-note">Identified a portability limitation in a test across Python versions. Not resolved; not presented as certification.</p>
+          </div>
+
+          <a href={nexus.actions} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="margin-top: var(--space-5); width: 100%; justify-content: center;">
+            View CI runs ↗
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Housing project card -->
+    <article class="card housing-card" aria-labelledby="housing-title">
+      <div class="housing-header">
+        <div>
+          <h3 id="housing-title" class="card-title">{housing.name}</h3>
+          <p class="card-tagline">{housing.tagline}</p>
+        </div>
+        <div class="housing-links">
+          <a href={housing.repo} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="housing-body">
+        <div class="housing-desc">
+          <p>{housing.description}</p>
+          <p class="disclaimer" style="margin-top: var(--space-4);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            {housing.disclaimer}
+          </p>
+          <div class="housing-tech">
+            {housing.tech.map(t => <span class="tag">{t}</span>)}
+          </div>
+          <div style="display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4);">
+            <a href={housing.modelCard} target="_blank" rel="noopener noreferrer" class="doc-link">Model card ↗</a>
+            <a href={housing.validation} target="_blank" rel="noopener noreferrer" class="doc-link">Validation run ↗</a>
+          </div>
+        </div>
+
+        <!-- Metrics card -->
+        <div class="metrics-card" aria-label="Model metrics">
+          <h4 class="metrics-title">Recorded metrics</h4>
+          <div class="metrics-grid">
+            <div class="metric">
+              <span class="metric-value">0.616</span>
+              <span class="metric-label">R² score</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">70,925</span>
+              <span class="metric-label">RMSE (USD)</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">51,215</span>
+              <span class="metric-label">MAE (USD)</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">16,512</span>
+              <span class="metric-label">training samples</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">4,128</span>
+              <span class="metric-label">holdout samples</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">80/20</span>
+              <span class="metric-label">split · seed 42</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+/* Featured NEXUS card */
+.nexus-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  margin-bottom: var(--space-8);
+  box-shadow: var(--shadow-featured);
+  position: relative;
+  overflow: hidden;
+}
+
+.nexus-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-teal));
+}
+
+.nexus-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.nexus-meta {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.tag-featured {
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.nexus-links {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.nexus-body {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--space-8);
+}
+
+.nexus-title {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.nexus-tagline {
+  font-size: var(--font-size-lg);
+  color: var(--color-accent);
+  font-weight: 500;
+  margin-bottom: var(--space-4);
+}
+
+.nexus-desc {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+  line-height: 1.65;
+}
+
+/* Pipeline */
+.pipeline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.pipeline-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.pipeline-step-accent { color: var(--color-accent); }
+.pipeline-step-teal { color: var(--color-teal); }
+
+.pipeline-arrow {
+  color: var(--color-text-faint);
+  font-size: 1.1rem;
+}
+
+/* Features grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  list-style: none;
+  margin-bottom: var(--space-6);
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.feature-item svg { color: var(--color-teal); flex-shrink: 0; }
+
+/* Disclaimer */
+.disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-faint);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  line-height: 1.5;
+  max-width: 100%;
+}
+
+.disclaimer svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Doc links */
+.nexus-docs {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: var(--space-5);
+}
+
+.doc-link {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-accent);
+  transition: color var(--transition);
+}
+
+.doc-link:hover { color: var(--color-accent-hover); }
+
+/* Stats sidebar */
+.nexus-stats {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-title {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  margin-bottom: var(--space-1);
+}
+
+.stats-date {
+  font-size: 0.75rem;
+  color: var(--color-text-faint);
+  margin-bottom: var(--space-5);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-4);
+}
+
+.stat-number {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-green { color: var(--color-success); }
+
+.stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.stat-commit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.stat-commit-label {
+  font-size: 0.75rem;
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-commit-hash code {
+  font-size: 0.8rem;
+  color: var(--color-accent);
+}
+
+.stat-note {
+  font-size: 0.72rem;
+  color: var(--color-text-faint);
+  line-height: 1.4;
+  margin-top: var(--space-1);
+}
+
+/* Housing card */
+.housing-card {
+  margin-bottom: 0;
+}
+
+.housing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.card-title {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-1);
+}
+
+.card-tagline {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.housing-body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-8);
+}
+
+.housing-desc p {
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.housing-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* Metrics */
+.metrics-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.metrics-title {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  margin-bottom: var(--space-4);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metric-value {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-heading);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  color: var(--color-text-faint);
+}
+
+/* Shared btn-sm */
+.btn-sm {
+  padding: 6px 14px;
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 1024px) {
+  .nexus-body { grid-template-columns: 1fr; }
+  .nexus-stats { flex-direction: row; flex-wrap: wrap; gap: var(--space-5); }
+  .stat-item { min-width: 120px; }
+  .housing-body { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .nexus-card { padding: var(--space-5); }
+  .features-grid { grid-template-columns: 1fr; }
+  .pipeline { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .pipeline-arrow { transform: rotate(90deg); }
+  .metrics-grid { grid-template-columns: 1fr; }
+}
+</style>

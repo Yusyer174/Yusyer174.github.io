@@ -1,0 +1,214 @@
+---
+import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
+---
+
+<section class="section" id="open-source">
+  <div class="container">
+    <div class="section-label">Open Source</div>
+    <h2 class="section-title">Collaboration in practice</h2>
+    <p class="section-desc">
+      NEXUS grew through external contributions. Here's the community that helped shape it.
+    </p>
+
+    <!-- External contributors to NEXUS -->
+    <div class="contrib-block">
+      <h3 class="contrib-block-title">Contributors to NEXUS Agent Evaluation</h3>
+      <p class="contrib-note">
+        These developers contributed regression tests, validation logic and cross-version reviews.
+        They are credited here as individuals — not employees, partners or permanent team members.
+      </p>
+
+      <div class="grid-2 contrib-grid">
+        {CONTRIBUTORS.map(c => (
+          <div class="card contrib-card">
+            <div class="contrib-avatar" aria-hidden="true">
+              {c.username.slice(0, 2).toUpperCase()}
+            </div>
+            <div class="contrib-info">
+              <a
+                href={`https://github.com/${c.username}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contrib-username"
+              >
+                @{c.username}
+              </a>
+              <p class="contrib-work">{c.contribution}</p>
+              <div class="contrib-prs">
+                {c.prs.map((pr) => (
+                  <a href={pr} target="_blank" rel="noopener noreferrer" class="pr-link">
+                    PR {pr.includes('#issuecomment') ? `review` : `#${pr.split('/pull/')[1]?.split('#')[0]}`}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- My contributions elsewhere -->
+    <div class="contrib-block">
+      <h3 class="contrib-block-title">My contributions to external projects</h3>
+      <p class="contrib-note">
+        Open pull requests to projects aligned with AI evaluation and testing. Both pending review at last check.
+      </p>
+
+      <div class="grid-2">
+        {MY_CONTRIBUTIONS.map(c => (
+          <div class="card my-contrib-card">
+            <div class="my-contrib-header">
+              <a href={c.repoUrl} target="_blank" rel="noopener noreferrer" class="contrib-repo-name">
+                {c.repo}
+              </a>
+              <span class="status-badge status-pending">{c.status}</span>
+            </div>
+            <p class="my-contrib-desc">{c.description}</p>
+            <a href={c.pr} target="_blank" rel="noopener noreferrer" class="doc-link">
+              View pull request ↗
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contrib-block {
+  margin-bottom: var(--space-12);
+}
+
+.contrib-block-title {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-3);
+}
+
+.contrib-note {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+  max-width: 60ch;
+}
+
+.contrib-grid {
+  gap: var(--space-5);
+}
+
+.contrib-card {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.contrib-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+}
+
+.contrib-username {
+  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.contrib-username:hover { color: var(--color-accent); }
+
+.contrib-work {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+  line-height: 1.5;
+}
+
+.contrib-prs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pr-link {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  border: 1px solid var(--color-border);
+  padding: 2px 8px;
+  border-radius: 100px;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.pr-link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* My contributions */
+.my-contrib-card { gap: 0; }
+
+.my-contrib-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  gap: var(--space-3);
+}
+
+.contrib-repo-name {
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
+
+.contrib-repo-name:hover { color: var(--color-accent); }
+
+.status-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+
+.status-pending {
+  background: rgba(234, 179, 8, 0.1);
+  color: #ca8a04;
+  border-color: rgba(234, 179, 8, 0.3);
+}
+
+.my-contrib-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+  line-height: 1.5;
+}
+
+.doc-link {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.doc-link:hover { color: var(--color-accent-hover); }
+
+@media (max-width: 640px) {
+  .contrib-card { flex-direction: column; }
+}
+</style>

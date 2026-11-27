@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import OpenSource from '../components/OpenSource.astro';
+import About from '../components/About.astro';
+import Collaborate from '../components/Collaborate.astro';
+---
+
+<Layout>
+  <Hero />
+  <hr class="section-divider" />
+  <Projects />
+  <hr class="section-divider" />
+  <OpenSource />
+  <hr class="section-divider" />
+  <About />
+  <hr class="section-divider" />
+  <Collaborate />
+</Layout>
+
+<style>
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 0;
+}
+</style>
