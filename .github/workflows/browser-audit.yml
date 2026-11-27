@@ -12,8 +12,6 @@ jobs:
   browser-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      AUDIT_TOOLS: ${{ runner.temp }}/portfolio-audit
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,6 +27,8 @@ jobs:
           npx astro check
           npm run build
           node scripts/check-site.mjs
+      - name: Configure isolated audit directory
+        run: echo "AUDIT_TOOLS=$RUNNER_TEMP/portfolio-audit" >> "$GITHUB_ENV"
       - name: Install isolated browser audit tools
         run: |
           npm install --prefix "$AUDIT_TOOLS" --no-audit --no-fund playwright@1.55.0 lighthouse@12.6.0
