@@ -44,6 +44,9 @@ export interface HousingProject {
   repo: string;
   modelCard: string;
   validation: string;
+  geographic: { r2: number; mae: number; rmse: number; trainCells: number; testCells: number; evidence: string };
+  comparison: { rows: number; groups: number; reservedRows: number; folds: number; maeReduction: number; evidence: string; models: { name: string; r2: number; mae: number }[] };
+  diagnostics: { evidence: string; incomeDelta: number; lowBias: number; highBias: number };
   metrics: {
     r2: number;
     rmse: number;
@@ -103,12 +106,23 @@ export const NEXUS_PROJECT: NexusProject = {
 export const HOUSING_PROJECT: HousingProject = {
   id: 'housing',
   name: 'California Housing — Machine Learning Portfolio',
-  tagline: 'Reproducible ML baseline on historical housing data',
+  tagline: 'Reproducible regression, geographic evaluation and model diagnostics',
   description:
-    'An educational linear-regression baseline for historical California median house values. Preprocessing is fitted on training data only, using a fixed 80/20 split.',
+    'An educational ML study of historical California median house values, progressing from a fixed linear baseline to geographic holdout, grouped cross-validation of three candidates and exploratory Random Forest diagnostics.',
   repo: 'https://github.com/Yusyer174/house-prices-prediction-portfolio',
   modelCard: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/blob/main/MODEL_CARD.md',
   validation: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/actions/runs/43220651075',
+  geographic: { r2: 0.618172, mae: 50958.57, rmse: 74424.66, trainCells: 44, testCells: 11, evidence: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/actions/runs/46148453511' },
+  comparison: {
+    rows: 14410, groups: 44, reservedRows: 6230, folds: 5, maeReduction: 10.37,
+    evidence: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/actions/runs/46148760695',
+    models: [
+      { name: 'Random Forest', r2: 0.648948, mae: 47578.25 },
+      { name: 'Gradient Boosting', r2: 0.601424, mae: 50763.68 },
+      { name: 'Linear regression', r2: 0.557791, mae: 53081.09 },
+    ],
+  },
+  diagnostics: { evidence: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/pull/17', incomeDelta: 47378.79, lowBias: 30717.38, highBias: -106222.72 },
   metrics: {
     r2: 0.616119,
     rmse: 70925.37,
@@ -126,6 +140,10 @@ export const HOUSING_PROJECT: HousingProject = {
     'NumPy',
     'pandas',
     'Linear regression',
+    'Random Forest',
+    'Gradient Boosting',
+    'Grouped cross-validation',
+    'Permutation importance',
     'Data preprocessing',
     'Model evaluation',
   ],
@@ -180,8 +198,8 @@ export const MY_CONTRIBUTIONS = [
     repo: 'AI-Research-Agent',
     repoUrl: 'https://github.com/hemanthkumar1012/AI-Research-Agent',
     pr: 'https://github.com/hemanthkumar1012/AI-Research-Agent/pull/2',
-    description: 'Draft citation-source isolation regression test',
-    status: 'Draft PR',
+    description: 'Citation-source isolation regression test',
+    status: 'Pending review',
   },
   {
     repo: 'RepoHeart',

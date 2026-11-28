@@ -7,7 +7,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
     <div class="section-label">Projects</div>
     <h2 class="section-title">What I'm building</h2>
     <p class="section-desc">
-      A Python evaluator for structured agent outputs and an educational machine-learning baseline, with source code and recorded validation.
+      A Python evaluator for structured agent outputs and an educational machine-learning study, with source code and recorded validation.
     </p>
 
     <!-- NEXUS Featured Card -->
@@ -140,7 +140,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
             <a href={nexus.crossVersionReview} target="_blank" rel="noopener noreferrer" class="stat-commit-hash">
               PR #38 ↗
             </a>
-            <p class="stat-note">An independent review supported the CLI fix but found a cross-version regression-test limitation. Follow the open PR for its status.</p>
+            <p class="stat-note">An external review supported the CLI fix but found a cross-version regression-test limitation. The follow-up passed CI on Python 3.10–3.14; the PR remains open for review.</p>
           </div>
 
           <a href={nexus.actions} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm stats-action">
@@ -187,7 +187,7 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
 
         <!-- Metrics card -->
         <div class="metrics-card" aria-label="Model metrics">
-          <h4 class="metrics-title">Recorded metrics</h4>
+          <h4 class="metrics-title">Historical random-split baseline</h4>
           <div class="metrics-grid">
             <div class="metric">
               <span class="metric-value">{housing.metrics.r2.toFixed(4)}</span>
@@ -214,14 +214,57 @@ import { NEXUS_PROJECT as nexus, HOUSING_PROJECT as housing } from '../data/site
               <span class="metric-label">fixed split · seed {housing.metrics.randomState}</span>
             </div>
           </div>
-          <p class="metrics-note">R² is a regression score, not an accuracy percentage. MAE is the average absolute prediction error; RMSE gives greater weight to large errors. Geographic and temporal generalization have not been evaluated.</p>
+          <p class="metrics-note">R² is a regression score, not an accuracy percentage. MAE is the average absolute prediction error; RMSE gives greater weight to large errors. This random-split result is distinct from the exploratory geographic evaluations below. Temporal generalization has not been evaluated.</p>
         </div>
       </div>
+
+      <div class="housing-experiments">
+        <div class="experiment-block">
+          <h4>01 · Geographic holdout</h4>
+          <p>Linear regression evaluated on {housing.geographic.testCells} whole geographic cells, with {housing.geographic.trainCells} training cells and zero shared cells.</p>
+          <p class="experiment-result">R² {housing.geographic.r2.toFixed(4)} · MAE ${housing.geographic.mae.toLocaleString('en-US', { maximumFractionDigits: 0 })}</p>
+          <a class="doc-link" href={housing.geographic.evidence} target="_blank" rel="noopener noreferrer">Recorded run ↗</a>
+        </div>
+        <div class="experiment-block">
+          <h4>02 · Grouped model comparison</h4>
+          <p>{housing.comparison.folds} folds across {housing.comparison.groups} development cells; {housing.comparison.rows.toLocaleString('en-US')} rows. {housing.comparison.reservedRows.toLocaleString('en-US')} reserved rows excluded from the comparison.</p>
+          <div class="experiment-models" aria-label="Pooled out-of-fold mean absolute error in US dollars">
+            {housing.comparison.models.map(m => (
+              <div class="experiment-model">
+                <span>{m.name}</span>
+                <strong>${m.mae.toLocaleString('en-US', { maximumFractionDigits: 0 })}</strong>
+                <div class="experiment-track" aria-hidden="true"><div style={`width: ${m.mae / housing.comparison.models[2].mae * 100}%`}></div></div>
+              </div>
+            ))}
+          </div>
+          <p>Random Forest reduced MAE by {housing.comparison.maeReduction}% versus linear regression on identical development folds.</p>
+          <a class="doc-link" href={housing.comparison.evidence} target="_blank" rel="noopener noreferrer">Comparison evidence ↗</a>
+        </div>
+        <div class="experiment-block">
+          <h4>03 · Model diagnostics</h4>
+          <p>Exploratory permutation importance and signed errors on development folds. Shuffling median income increased MAE by ${housing.diagnostics.incomeDelta.toLocaleString('en-US', { maximumFractionDigits: 0 })}.</p>
+          <p>Mean error: +${housing.diagnostics.lowBias.toLocaleString('en-US', { maximumFractionDigits: 0 })} below $150k; −${Math.abs(housing.diagnostics.highBias).toLocaleString('en-US', { maximumFractionDigits: 0 })} at $500k or more.</p>
+          <a class="doc-link" href={housing.diagnostics.evidence} target="_blank" rel="noopener noreferrer">Diagnostic PR and evidence ↗</a>
+        </div>
+      </div>
+      <p class="metrics-note">Development cross-validation is exploratory model selection, not independent final-test evidence. Geographic cells may remain correlated; importance is not causality and these historical results are not a valuation guarantee.</p>
     </article>
   </div>
 </section>
 
 <style>
+.housing-experiments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+.experiment-block { min-width: 0; overflow-wrap: anywhere; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg-secondary); }
+.experiment-block h4 { margin-bottom: var(--space-3); font-size: var(--font-size-base); }
+.experiment-block p { font-size: var(--font-size-sm); line-height: 1.55; color: var(--color-text-muted); margin-bottom: var(--space-3); }
+.experiment-block .experiment-result { color: var(--color-heading); font-weight: 600; font-variant-numeric: tabular-nums; }
+.experiment-models { display: grid; gap: var(--space-3); margin-bottom: var(--space-3); }
+.experiment-model { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 8px; font-size: var(--font-size-sm); }
+.experiment-model strong { font-variant-numeric: tabular-nums; }
+.experiment-track { grid-column: 1 / -1; height: 5px; background: var(--color-border); border-radius: 3px; overflow: hidden; }
+.experiment-track div { height: 100%; background: var(--color-accent); border-radius: 3px; }
+@media (max-width: 960px) { .housing-experiments { grid-template-columns: 1fr; } }
+
 .metrics-note { margin-top: var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-muted); line-height: 1.5; }
 .nexus-info, .housing-desc, .metrics-card, .nexus-stats { min-width: 0; overflow-wrap: anywhere; }
 
