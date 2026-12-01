@@ -198,8 +198,9 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/283',
-    description: 'Partial numerical recheck of public side-run tables, with a reproducible script and documented limitations',
-    status: 'Submitted for review',
+    description: 'Merged partial numerical recheck of public side-run tables; two rounding errors corrected and credited in upstream erratum #284. Original conclusions unchanged.',
+    status: 'Merged',
+    evidence: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-d8-addendum-rounding.md',
   },
   {
     repo: 'Octop Memory',

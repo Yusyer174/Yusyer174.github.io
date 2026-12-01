@@ -51,7 +51,7 @@ import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
     <div class="contrib-block contrib-block-last">
       <h3 class="contrib-block-title">My contributions to external projects</h3>
       <p class="contrib-note">
-        Proposed changes to external repositories, with status checked on 2026-12-01. Follow each pull request for its current status.
+        Submitted and merged changes to external repositories, with status checked on 2026-12-01. Follow each pull request for its current status.
       </p>
 
       <div class="grid-2">
@@ -61,12 +61,15 @@ import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
               <a href={c.repoUrl} target="_blank" rel="noopener noreferrer" class="contrib-repo-name">
                 {c.repo}
               </a>
-              <span class="status-badge status-pending">{c.status}</span>
+              <span class:list={["status-badge", c.status === "Merged" ? "status-merged" : "status-pending"]}>{c.status}</span>
             </div>
             <p class="my-contrib-desc">{c.description}</p>
             <a href={c.pr} target="_blank" rel="noopener noreferrer" class="doc-link">
               View pull request ↗
             </a>
+            {'evidence' in c && c.evidence && (
+              <a href={c.evidence} target="_blank" rel="noopener noreferrer" class="doc-link">Read credited erratum ↗</a>
+            )}
           </div>
         ))}
       </div>
@@ -198,6 +201,12 @@ import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
   background: var(--color-warning-bg);
   color: var(--color-warning-text);
   border-color: var(--color-warning-border);
+}
+
+.status-merged {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+  background: var(--color-accent-dim);
 }
 
 .my-contrib-desc {
