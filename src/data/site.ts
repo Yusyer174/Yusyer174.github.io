@@ -111,7 +111,7 @@ export const HOUSING_PROJECT: HousingProject = {
     'An educational ML study of historical California median house values, progressing from a fixed linear baseline to geographic holdout, grouped cross-validation of three candidates and exploratory Random Forest diagnostics.',
   repo: 'https://github.com/Yusyer174/house-prices-prediction-portfolio',
   modelCard: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/blob/main/MODEL_CARD.md',
-  validation: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/actions/runs/43220651075',
+  validation: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/actions/runs/46605800454',
   geographic: { r2: 0.618172, mae: 50958.57, rmse: 74424.66, trainCells: 44, testCells: 11, evidence: 'https://github.com/Yusyer174/house-prices-prediction-portfolio/actions/runs/46148453511' },
   comparison: {
     rows: 14410, groups: 44, reservedRows: 6230, folds: 5, maeReduction: 10.37,
@@ -194,6 +194,20 @@ export const CONTRIBUTORS: ContributorItem[] = [
 ];
 
 export const MY_CONTRIBUTIONS = [
+  {
+    repo: 'Adaptive Agent Memory Research',
+    repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/283',
+    description: 'Partial numerical recheck of public side-run tables, with a reproducible script and documented limitations',
+    status: 'Submitted for review',
+  },
+  {
+    repo: 'Octop Memory',
+    repoUrl: 'https://github.com/TencentCloud/octop-memory',
+    pr: 'https://github.com/TencentCloud/octop-memory/pull/95',
+    description: 'Bilingual recall regression evaluation using synthetic examples',
+    status: 'Pending review',
+  },
   {
     repo: 'AI-Research-Agent',
     repoUrl: 'https://github.com/hemanthkumar1012/AI-Research-Agent',
