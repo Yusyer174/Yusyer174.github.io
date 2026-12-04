@@ -217,6 +217,22 @@ export const MY_CONTRIBUTIONS = [
     status: 'Merged',
   },
   {
+    repo: 'Adaptive Agent Memory Research',
+    repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/302',
+    description: 'Merged terminal viewer for synthetic episode trajectories. The maintainer reran 22 focused tests, including the distinction between empty and unrecorded shown memory.',
+    status: 'Merged',
+    evidence: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/302#issuecomment-7415356032',
+  },
+  {
+    repo: 'Adaptive Agent Memory Research',
+    repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/303',
+    description: 'Merged numerical recheck of 12 published contrasts. All 180 values matched at published precision; scope covered final intervals and floor-plan sensitivity, not sequential stopping decisions.',
+    status: 'Merged',
+    evidence: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/303#issuecomment-7414792434',
+  },
+  {
     repo: 'Octop Memory',
     repoUrl: 'https://github.com/TencentCloud/octop-memory',
     pr: 'https://github.com/TencentCloud/octop-memory/pull/95',
