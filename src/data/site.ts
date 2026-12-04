@@ -203,11 +203,25 @@ export const MY_CONTRIBUTIONS = [
     evidence: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-d8-addendum-rounding.md',
   },
   {
+    repo: 'Adaptive Agent Memory Research',
+    repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/288',
+    description: 'Merged supplemental public-cohort and descriptive-count recheck; nine pinned inputs, 16 checks, 13/13 upstream CI jobs before merge. Partial verification only.',
+    status: 'Merged',
+  },
+  {
+    repo: 'Adaptive Agent Memory Research',
+    repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/297',
+    description: 'Merged CPU-only comparison of 300 paired units, with repeat-disagreement flags; 13/13 upstream CI jobs before merge. Descriptive, not a calibrated noise threshold.',
+    status: 'Merged',
+  },
+  {
     repo: 'Octop Memory',
     repoUrl: 'https://github.com/TencentCloud/octop-memory',
     pr: 'https://github.com/TencentCloud/octop-memory/pull/95',
-    description: 'Bilingual recall regression evaluation using synthetic examples',
-    status: 'Pending review',
+    description: 'Merged bilingual recall regression suite: 18 synthetic cases, per-case top-five guards and two documented expected failures. Maintainer verified the guards; fork CI passed.',
+    status: 'Merged',
   },
   {
     repo: 'AI-Research-Agent',
