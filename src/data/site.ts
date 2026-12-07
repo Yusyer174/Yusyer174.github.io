@@ -268,6 +268,20 @@ export const MY_CONTRIBUTIONS = [
     status: 'Draft',
   },
   {
+    repo: 'Adaptive Agent Memory Research',
+    repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332',
+    description: 'Draft opt-in deterministic whole-bank random-memory control matched to the actual tokenizer. Instrument only; no experimental measurements are claimed, and local full task check remains pending.',
+    status: 'Draft',
+  },
+  {
+    repo: 'Adaptive Agent Memory Research',
+    repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/333',
+    description: 'Draft CPU-only conservative ALFWorld failure tags with synthetic fixtures. No raw episode review or calibrated/causal classification is claimed; local full task check remains pending.',
+    status: 'Draft',
+  },
+  {
     repo: 'Octop Memory',
     repoUrl: 'https://github.com/TencentCloud/octop-memory',
     pr: 'https://github.com/TencentCloud/octop-memory/pull/95',
