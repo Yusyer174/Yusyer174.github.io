@@ -256,8 +256,8 @@ export const MY_CONTRIBUTIONS = [
   {
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
-    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/327',
-    description: 'Merged maintainer integration of the ANL9 matched-record fixture fix from #314, together with the maintainer-owned frozen-file amendment.',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/314',
+    description: 'Merged user-authored ANL9 matched-record fixture correction. Companion maintainer PR #327 records the frozen-file amendment; both PR records share one merge commit.',
     status: 'Merged',
   },
   {
