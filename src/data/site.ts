@@ -271,14 +271,14 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332',
-    description: 'NIA code review found an import-by-file-path portability issue; a lazy file-path import fix has been pushed and updated-head CI is pending. Instrument only; no GPU cell or measured result is claimed.',
-    status: 'Validation pending',
+    description: 'Follow-up head c08305d fixes isolated file-path loading; all 13 hosted CI jobs pass on this head. The earlier local full check belongs to the preceding head and was not rerun. Instrument only; no GPU cell or measured result is claimed.',
+    status: 'Pending review',
   },
   {
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/333',
-    description: 'NIA code review found edge cases in desk-lamp commands and intermediate receptacle placement; conservative fixes and synthetic regressions have been pushed and updated-head CI is pending. The separate 20-real-failed-episode hand check remains pending.',
+    description: 'Follow-up head 9f920d3 also fixes a whole-word article parsing bug found by CI on the preceding head; latest-head CI is in progress. Synthetic fixtures only; the separate 20-real-failed-episode human hand-check remains pending.',
     status: 'Validation pending',
   },
   {
