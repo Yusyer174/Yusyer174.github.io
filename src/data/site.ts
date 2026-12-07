@@ -278,7 +278,7 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/333',
-    description: 'Follow-up head 9f920d3 also fixes a whole-word article parsing bug found by CI on the preceding head; latest-head CI is in progress. Synthetic fixtures only; the separate 20-real-failed-episode human hand-check remains pending.',
+    description: 'Follow-up head 9f920d3 fixes a whole-word article parsing bug found by CI on the preceding head. Hosted run 47913386299 completed with 11/13 jobs successful and two macOS LifeSim jobs cancelled without recorded failures; full validation remains incomplete. Synthetic fixtures only; the separate 20-real-failed-episode human hand-check remains pending.',
     status: 'Validation pending',
   },
   {
