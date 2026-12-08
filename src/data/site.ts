@@ -271,7 +271,7 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332',
-    description: 'Draft; latest head 776d0de addresses the follow-up review: retrieval and random-bank arms share evaluated-task exclusion, each random-bank episode records the helper SHA-256, and regression tests cover helper pinning, token-count reuse and combined optional-arm ordering. Current hosted CI run 48132953584 is in progress (10 jobs passed; Python 3.11 tests, Python 3.12 tests and macOS Python 3.13 LifeSim remain in progress). Local checks and any GPU experiment remain unclaimed.',
+    description: 'Draft; latest head 776d0de addresses the follow-up review: retrieval and random-bank arms share evaluated-task exclusion, each random-bank episode records the helper SHA-256, and regression tests cover helper pinning, token-count reuse and combined optional-arm ordering. Current hosted CI run 48132953584 completed with all 13 jobs successful on head 776d0de. The three isolated local checks and tasks.py check remain outstanding before maintainer review; no GPU cell or measured result is claimed. Local checks and any GPU experiment remain unclaimed.',
     status: 'Validation pending',
   },
   {
