@@ -271,8 +271,8 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332',
-    description: 'Follow-up head c08305d fixes isolated file-path loading; all 13 hosted CI jobs pass on this head. The earlier local full check belongs to the preceding head and was not rerun. Instrument only; no GPU cell or measured result is claimed.',
-    status: 'Pending review',
+    description: 'Draft after NIA review identified two blockers: the whole-bank control must exclude the evaluated task and report overlap with retrieved_task, and random_bank.py must be pinned only for opt-in cells. Follow-up head d7046b4 contains fixes and regression tests; hosted CI run 48042058966 is in progress. Earlier 13/13 CI tested the preceding head only; local checks and any GPU experiment remain unclaimed.',
+    status: 'Validation pending',
   },
   {
     repo: 'Adaptive Agent Memory Research',
