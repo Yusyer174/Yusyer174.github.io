@@ -271,14 +271,14 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332',
-    description: 'Draft after NIA review identified two blockers: the whole-bank control must exclude the evaluated task and report overlap with retrieved_task, and random_bank.py must be pinned only for opt-in cells. Follow-up head d7046b4 contains fixes and regression tests; hosted CI run 48042058966 is in progress. Earlier 13/13 CI tested the preceding head only; local checks and any GPU experiment remain unclaimed.',
+    description: 'Draft; latest head 776d0de addresses the follow-up review: the retrieval and random-bank arms share evaluated-task exclusion, each random-bank episode records the helper SHA-256, and regression tests cover helper pinning, token-count reuse and combined optional-arm ordering. Current hosted CI run 48132953584 is in progress (6 jobs passed, 5 running, 2 macOS jobs queued at the last check). Local checks and any GPU experiment remain unclaimed.',
     status: 'Validation pending',
   },
   {
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/333',
-    description: 'Follow-up head 9f920d3 fixes a whole-word article parsing bug found by CI on the preceding head. Hosted run 47913386299 completed with 11/13 jobs successful and two macOS LifeSim jobs cancelled without recorded failures; full validation remains incomplete. Synthetic fixtures only; the separate 20-real-failed-episode human hand-check remains pending.',
+    description: 'Follow-up head 9f920d3 fixes a whole-word article parsing bug found by CI on the preceding head. Hosted run 47913386299 completed with 11/13 jobs successful and two macOS LifeSim jobs cancelled without recorded failures; the available GitHub integration could not rerun those cancelled jobs, so full validation remains incomplete. Synthetic fixtures only; the separate 20-real-failed-episode human hand-check remains pending.',
     status: 'Validation pending',
   },
   {
