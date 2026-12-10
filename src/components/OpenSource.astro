@@ -51,7 +51,7 @@ import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
     <div class="contrib-block contrib-block-last">
       <h3 class="contrib-block-title">My contributions to external projects</h3>
       <p class="contrib-note">
-        Accepted contributions and open submissions to external repositories, with status checked on 2026-12-07. Drafts and pending reviews are labelled separately; follow each pull request for its current status.
+        Accepted contributions and open submissions to external repositories, with status checked on 2026-12-10. Drafts and pending reviews are labelled separately; follow each pull request for its current status.
       </p>
 
       <div class="grid-2">
@@ -65,7 +65,7 @@ import { CONTRIBUTORS, MY_CONTRIBUTIONS } from '../data/site';
             </div>
             <p class="my-contrib-desc">{c.description}</p>
             <a href={c.pr} target="_blank" rel="noopener noreferrer" class="doc-link">
-              View pull request ↗
+              {'linkLabel' in c && c.linkLabel ? c.linkLabel : 'View pull request ↗'}
             </a>
             {'evidence' in c && c.evidence && (
               <a href={c.evidence} target="_blank" rel="noopener noreferrer" class="doc-link">Read credited erratum ↗</a>
