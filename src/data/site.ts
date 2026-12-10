@@ -293,7 +293,7 @@ export const MY_CONTRIBUTIONS = [
     repoUrl: 'https://github.com/TencentCloud/octop-memory',
     pr: 'https://github.com/Yusyer174/octop-memory/pull/3',
     linkLabel: 'Open fork validation PR ↗',
-    description: 'Fork-only draft validation PR #3 against current upstream develop (4024005): all six positive fixtures reject foreign-project Atom hits alongside the expected Atom and retain a same-project rank-five control. Two CI attempts failed the Ruff I001 import-order check; the import was moved into a helper and the module import block now matches existing tests. Third Python 3.12/3.13 run is in progress on head 7ed41c4. This is not an upstream PR; upstream submission and maintainer review remain blocked by the connected GitHub integration (403).',
+    description: 'Fork-only draft validation PR #3 against current upstream develop (4024005): all six positive fixtures reject foreign-project Atom hits alongside the expected Atom and retain a same-project rank-five control. Earlier CI runs exposed Ruff import-order and format issues; both are corrected. Fresh Python 3.12/3.13 CI is in progress on head cdb294e. This is not an upstream PR; upstream submission and maintainer review remain blocked by the connected GitHub integration (403).',
     status: 'Fork validation',
   },
   {
