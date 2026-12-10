@@ -291,10 +291,10 @@ export const MY_CONTRIBUTIONS = [
   {
     repo: 'Octop Memory — issue #85 follow-up',
     repoUrl: 'https://github.com/TencentCloud/octop-memory',
-    pr: 'https://github.com/TencentCloud/octop-memory/compare/develop...Yusyer174:octop-memory:contrib/issue-85-positive-cross-project-guard?expand=1',
-    linkLabel: 'Compare prepared branch ↗',
-    description: 'Prepared test-only branch against current develop (4024005): all six positive fixtures reject foreign-project Atom hits alongside the expected Atom and retain a same-project rank-five control. Upstream PR creation was blocked by the connected GitHub integration (403); it has not been submitted or reviewed upstream.',
-    status: 'Prepared',
+    pr: 'https://github.com/Yusyer174/octop-memory/pull/3',
+    linkLabel: 'Open fork validation PR ↗',
+    description: 'Fork-only draft validation PR #3 against a branch pinned to current upstream develop (4024005): all six positive fixtures reject foreign-project Atom hits alongside the expected Atom and retain a same-project rank-five control. Two GitHub Actions checks (Python 3.12 and 3.13) have been queued. This is not an upstream PR; upstream submission and maintainer review remain blocked by the connected GitHub integration (403).',
+    status: 'Fork validation',
   },
   {
     repo: 'Adaptive Agent Memory Research — first preprint',
