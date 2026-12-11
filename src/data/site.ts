@@ -278,8 +278,8 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/333',
-    description: 'Ready for review; current head 1e0066e passed all 13 hosted CI jobs in exact-head run 48619271899. The separate independent hand-check of 20 real failed episodes remains pending because the available public records lack per-step admissible-action observations and desk-lamp goal units.',
-    status: 'Validation running',
+    description: 'Current head 1e0066e passed all 13 hosted CI jobs in exact-head run 48619271899. The separate independent hand-check of 20 real failed episodes remains pending because the available public records lack per-step admissible-action observations and desk-lamp goal units.',
+    status: 'Ready for review',
   },
   {
     repo: 'Octop Memory',
