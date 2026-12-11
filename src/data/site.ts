@@ -271,7 +271,7 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332',
-    description: 'Draft; latest head 4e7bd29 adds a multi-candidate token-selection regression and verifies at finish that every random-bank episode helper SHA-256 matches the hash pinned on its cell card. Exact-head CI run 48851613136 is still running: 11 of 13 jobs have completed successfully, with the two full Python test jobs still active at the latest poll. The 13/13 result on 776d0de and 12-success/1-cancelled state on 5943616 do not validate this head. Local isolated checks, tasks.py check, GPU cells and measured results are not claimed.',
+    description: 'Draft; latest head 4e7bd29 adds a multi-candidate token-selection regression and verifies at finish that every random-bank episode helper SHA-256 matches the hash pinned on its cell card. Exact-head CI run 48851613136 completed with 13/13 hosted jobs successful. The three isolated local checks and tasks.py check requested by the maintainer remain outstanding, so the PR stays Draft; no GPU cell or measured research result is claimed.',
     status: 'Validation running',
   },
   {
