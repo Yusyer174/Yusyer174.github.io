@@ -271,14 +271,14 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332',
-    description: 'Draft; synchronized with current upstream main f3ce358. Latest head 7dfc4ad adds real-file task/family disjointness checks for bank versus v4/fresh/valid_seen pools, an oracle_self positive-control regression, and README wording that the length-matched final selection is not uniform. Fresh hosted CI run 48548676947 is queued; the earlier 13/13 result on 776d0de does not validate this head. Local isolated checks, tasks.py check, GPU cells and measured results are not claimed.',
+    description: 'Draft; latest head 4e7bd29 adds a multi-candidate token-selection regression and verifies at finish that every random-bank episode's helper SHA-256 matches the hash pinned on its cell card. Exact-head hosted CI run 48851613136 is queued; the earlier 13/13 result on 776d0de and 12/13 state on 5943616 do not validate this head. Local isolated checks, tasks.py check, GPU cells and measured results are not claimed.',
     status: 'Validation running',
   },
   {
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/333',
-    description: 'Draft; synchronized with current upstream main f3ce358. Latest head 4ec891b adds article-boundary fixes for unarticled objects beginning with a, a default-step-limit regression, and explicit legacy put-in/put-on placements. Current hosted CI run 48548577713 is in progress; the older 11/13 result on 9f920d3 does not validate this head. The independent 20-real-failed-episode hand-check remains pending because public records lack per-step admissible-action observations and lamp-goal units.',
+    description: 'Ready for review; current head 1e0066e passed all 13 hosted CI jobs in exact-head run 48619271899. The separate independent hand-check of 20 real failed episodes remains pending because the available public records lack per-step admissible-action observations and desk-lamp goal units.',
     status: 'Validation running',
   },
   {
@@ -293,7 +293,7 @@ export const MY_CONTRIBUTIONS = [
     repoUrl: 'https://github.com/TencentCloud/octop-memory',
     pr: 'https://github.com/Yusyer174/octop-memory/pull/3',
     linkLabel: 'Open fork validation PR ↗',
-    description: 'Fork-only draft validation PR #3 against current upstream develop (4024005): all six positive fixtures reject foreign-project Atom hits alongside the expected Atom and retain a same-project rank-five control. Earlier CI runs exposed Ruff import-order and format issues; both are corrected. Fresh Python 3.12/3.13 CI is in progress on head cdb294e. This is not an upstream PR; upstream submission and maintainer review remain blocked by the connected GitHub integration (403).',
+    description: 'Fork-only draft validation PR #3 against current upstream develop (4024005): all six positive fixtures reject foreign-project Atom hits alongside the expected Atom and retain a same-project rank-five control. Latest fork CI run 48598741812 passed on head 35c7041. This is not an upstream PR; keep it validation-only and do not merge it. The separate upstream PR #120 remains Draft and awaits maintainer review.',
     status: 'Fork validation',
   },
   {
