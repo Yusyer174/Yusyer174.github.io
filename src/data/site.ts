@@ -278,8 +278,8 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/333',
-    description: 'Current head eb40c3d fixes the two follow-up review findings: desk-lamp tagging now requires an actual lamp attempt, and search_exhausted accepts an explicit step_limit with per-step observations. Exact-head CI run 48994710863 is in progress (10/13 jobs had completed successfully at the 2026-12-12 update). The independent 20-episode hand-check remains pending; no merge or research result is claimed.',
-    status: 'Validation running',
+    description: 'Current head eb40c3d fixes the two follow-up review findings: desk-lamp tagging now requires an actual lamp attempt, and search_exhausted accepts an explicit step_limit with per-step observations. Exact-head CI run 48994710863 completed successfully on 2026-12-12 with all 13/13 jobs passing. The separate independent 20-episode hand-check in issue #177 remains pending; no merge or research result is claimed.',
+    status: 'CI passed — hand-check pending',
   },
   {
     repo: 'Octop Memory',
