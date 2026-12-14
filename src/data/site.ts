@@ -335,15 +335,22 @@ export const MY_CONTRIBUTIONS = [
     repo: 'AI-Research-Agent',
     repoUrl: 'https://github.com/hemanthkumar1012/AI-Research-Agent',
     pr: 'https://github.com/hemanthkumar1012/AI-Research-Agent/pull/2',
-    description: 'Citation-source isolation regression test',
-    status: 'Pending review',
+    description: 'Citation-source isolation regression test. Hosted workflows await upstream authorization; Vercel team access is not needed for this test-only change.',
+    status: 'Pending authorization',
   },
   {
     repo: 'RepoHeart',
     repoUrl: 'https://github.com/OpenAgentHQ/repo-heart',
     pr: 'https://github.com/OpenAgentHQ/repo-heart/pull/107',
-    description: 'Synthetic failed workflow event fixture',
-    status: 'Pending review',
+    description: 'Synthetic failed workflow event fixture for issue #55. The maintainer confirmed it matches the request; hosted workflows still await maintainer authorization.',
+    status: 'Pending authorization',
+  },
+  {
+    repo: 'RepoHeart',
+    repoUrl: 'https://github.com/OpenAgentHQ/repo-heart',
+    pr: 'https://github.com/OpenAgentHQ/repo-heart/pull/108',
+    description: 'Draft fork contribution for issue #54: synthetic pull_request.synchronize fixture and exact routing regression coverage. The existing issues.opened duplicate_detection assertion was restored in the latest fork commit. Hosted workflows report action_required and await upstream maintainer authorization.',
+    status: 'Pending authorization',
   },
 ];
 
