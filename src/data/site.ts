@@ -292,7 +292,7 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/373',
-    description: 'Merged on 2026-12-13 after 13/13 hosted CI checks. Adds a length-matched same-type control that excludes the retrieved pair and uses a separate deterministic seed stream. Instrumentation and regression tests only; no new model experiment is claimed.',
+    description: 'Merged on 2026-12-13 after 13/13 hosted CI checks. Adds a length-matched same-type control that excludes the retrieved pair and uses a separate deterministic seed stream. The control was measured as implemented in the Qwen3-4B and Qwen3.5-9B relevance runs (#428, #434); the PR itself adds the sampler and CPU regression tests, not those GPU runs.',
     status: 'Merged',
   },
   {
