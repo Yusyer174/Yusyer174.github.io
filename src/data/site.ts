@@ -271,7 +271,7 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332',
-    description: 'Merged on 2026-12-13 as commit 324ad35 after maintainer approval and 13/13 hosted CI jobs (run 48851613136). Adds an opt-in whole-bank random control for ALFWorld rung 2, using deterministic sampling, token-count matching, evaluated-task exclusion and per-episode helper provenance. Instrumentation only; no GPU cell or measured research result is claimed.',
+    description: 'Merged on 2026-12-13 as commit 324ad35 after maintainer approval and 13/13 hosted CI jobs (run 48851613136). Adds an opt-in deterministic whole-bank candidate sampler with token-count matching, evaluated-task exclusion and helper provenance. Its sampler was used for the measured random_other_type arm in the Qwen3-4B and Qwen3.5-9B relevance runs (#428, #434), with same-type tasks excluded; the unrestricted random_bank arm itself has not been measured.',
     status: 'Merged',
   },
   {
