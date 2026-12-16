@@ -310,6 +310,20 @@ export const MY_CONTRIBUTIONS = [
     status: 'Merged',
   },
   {
+    repo: 'Adaptive Agent Memory Research',
+    repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/411',
+    description: 'Merged on 2026-12-16 as commit 888a4ea after 13/13 hosted CI checks. Splits unreadable action output from readable but inadmissible commands, and records when admissibility was not checked because the allowed-action list is absent. Implements gap 1 only in #401; the other gaps remain separate.',
+    status: 'Merged',
+  },
+  {
+    repo: 'Adaptive Agent Memory Research',
+    repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/412',
+    description: 'Merged on 2026-12-16 as commit 8bb69e3 after 13/13 hosted CI checks. Recognizes two documented CRLF-only declarations by recomputing the committed report digests and checking that the working copy is unchanged; frozen reports and scientific results remain untouched.',
+    status: 'Merged',
+  },
+  {
     repo: 'Octop Memory',
     repoUrl: 'https://github.com/TencentCloud/octop-memory',
     pr: 'https://github.com/TencentCloud/octop-memory/pull/95',
