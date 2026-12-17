@@ -278,7 +278,7 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/333',
-    description: 'Merged on 2026-12-12 as commit 260c32a after maintainer review and 13/13 hosted CI jobs (run 48994710863). Adds conservative CPU-only failure tags, including desk-lamp procedure checks and explicit step-limit handling. The bounded independent 20-episode human hand-check is now documented by #370; it is not an accuracy estimate. Issue #177 remains open for separate exploratory arm analysis.',
+    description: 'Merged on 2026-12-12 as commit 260c32a after maintainer review and 13/13 hosted CI jobs (run 48994710863). Adds conservative CPU-only failure tags, including desk-lamp procedure checks and explicit step-limit handling. The bounded independent 20-episode human hand-check is now documented by #370; it is not an accuracy estimate. Issue #177 was closed as completed on 2026-12-16; no remaining work is assigned under that issue.',
     status: 'Merged',
   },
   {
@@ -313,7 +313,7 @@ export const MY_CONTRIBUTIONS = [
     repo: 'Adaptive Agent Memory Research',
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/411',
-    description: 'Merged on 2026-12-16 as commit 888a4ea after 13/13 hosted CI checks. Splits unreadable action output from readable but inadmissible commands, and records when admissibility was not checked because the allowed-action list is absent. Implements gap 1 only in #401; the other gaps remain separate.',
+    description: 'Merged on 2026-12-16 as commit 888a4ea after 13/13 hosted CI checks. Splits unreadable action output from readable but inadmissible commands, when the allowed-action list is available. The maintainer later identified follow-up requirements for an explicit not-checked marker and collecting all tags in one pass; these remain tracked separately in #401. Implements the scoped gap-1 contribution only.',
     status: 'Merged',
   },
   {
@@ -321,6 +321,13 @@ export const MY_CONTRIBUTIONS = [
     repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
     pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/412',
     description: 'Merged on 2026-12-16 as commit 8bb69e3 after 13/13 hosted CI checks. Recognizes two documented CRLF-only declarations by recomputing the committed report digests and checking that the working copy is unchanged; frozen reports and scientific results remain untouched.',
+    status: 'Merged',
+  },
+  {
+    repo: 'Adaptive Agent Memory Research',
+    repoUrl: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research',
+    pr: 'https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/414',
+    description: 'Merged on 2026-12-16 after exact-head 13/13 CI. Independently rechecks HARD-V1 step-limit curves, seven registered task-type contrasts across six task types and process counters; the maintainer reproduced all 8 intervals, 42 task-type rows and checked counters. Completes items 2–4 of #343; together with #375 and #439, all five items are complete and #343 is closed. No new model runs are claimed.',
     status: 'Merged',
   },
   {
